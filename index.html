@@ -1,0 +1,786 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Government Arts College Karur</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+  <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+  <script>
+    AOS.init();
+  </script>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=Playfair+Display:ital,wght@0,600;0,700;1,600&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+</head>
+
+<body>
+
+  <!-- TOP CONTACT BAR -->
+  <div class="top-bar" id="Home">
+    <div class="top-bar-inner">
+      <div class="top-bar-left">
+        <a href="mailto:info@sunrisecollege.edu.in"><i class="fas fa-envelope"></i> gack@gackarur.ac.in</a>
+        <a href="tel:+911234567890"><i class="fas fa-phone"></i> +91-4324257534</a>
+      </div>
+      <div class="top-bar-right">
+        <a href="#">Contact Us</a>
+        <span class="div-line">|</span>
+        <a href="#">Helpdesk</a>
+        <span class="div-line">|</span>
+        <a href="#"><i class="fas fa-user-lock"></i> Staff Login</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- COMBINED NAVBAR -->
+  <header class="combined-navbar">
+    <div class="nav-container">
+      <!-- Left side: Logo & Title (White Background) -->
+      <div class="nav-left">
+        <div class="logo-section">
+          <img src="images/GAC logo.jpg" alt="GACK Logo" class="nav-logo" />
+          <div class="college-info">
+            <h1>அரசு கலைக் கல்லூரி (தன்னாட்சி)</h1>
+            <h1 style="color: #a7c6f1;">Government Arts College (Autonomous)</h1>
+            <small>(Affiliated to Bharathidasan University, Tiruchirappalli)</small>
+            <p class="subtitle"> Thanthonimalai, Karur - 639005, TamilNadu</p>
+
+          </div>
+          <img src="images/50 years logo.png" alt="50 Years Logo" class="nav-logo" />
+          <img src="images/naac-logo.png" alt="NAAC B++" class="nav-logo naac-logo" />
+        </div>
+      </div>
+
+      <!-- Slanting separator part -->
+      <div class="nav-separator"></div>
+
+      <!-- Right side: Menus (Navy Background) -->
+      <div class="nav-right" id="menuBar">
+        <!-- CLOSE BUTTON (Visible only on mobile) -->
+        <button class="menu-close" id="menuClose" aria-label="Close Menu">
+          <i class="fas fa-times"></i>
+        </button>
+        <nav class="desktop-menu">
+          <ul class="menu-list">
+            <li class="has-drop"><a href="#">Home</a></li>
+            <li class="has-drop">
+              <a href="#">About Us</a>
+              <ul class="dropdown">
+                <li><a href="#">History of the College</a></li>
+                <li><a href="#">Vision and Mission</a></li>
+                <li><a href="#">Infrastructure</a></li>
+                <li><a href="#">Distinctness</a></li>
+                <li><a href="#">Best Practices</a></li>
+                <li><a href="#">Maintanence Policy</a></li>
+                <li><a href="#">Student Support</a></li>
+                <li><a href="#">Human Resource</a></li>
+                <li><a href="#">Placement Cell</a></li>
+              </ul>
+            </li>
+            <li class="has-drop">
+              <a href="#">Administration</a>
+              <ul class="dropdown">
+                <li><a href="#">Principal</a></li>
+                <li><a href="#">Controller of Examination</a></li>
+                <li><a href="#">Academic Council</a></li>
+                <li><a href="#">Board of Studies</a></li>
+                <li><a href="">Non Teaching Staff</a></li>
+                <li><a href="">Minutes of Statutory Body Meeting</a></li>
+                <li><a href="">Statutory declaration RTI ACT</a></li>
+                <li><a href="">Committees</a></li>
+                <li><a href="">Staff CAS - Leave Provisions</a></li>
+                <li><a href="">Code of Contact</a></li>
+                <li><a href="">Environment Policy</a></li>
+                <li><a href="">e-Governace Policy</a></li>
+                <li><a href="">Policy of Disabled</a></li>
+              </ul>
+            </li>
+            <li class="has-drop">
+              <a href="#">NAAC</a>
+              <ul class="dropdown">
+                <li><a href="#">NAAC Grade Sheet</a></li>
+                <li><a href="#">Composition of IQAC</a></li>
+                <li><a href="#">AQA Reports</a></li>
+                <li><a href="#">AAA Reports</a></li>
+                <li><a href="#">AISHE Reports</a></li>
+                <li><a href="#">SSR Reports</a></li>
+                <li><a href="#">IQAC Minutes of Meeting</a></li>
+              </ul>
+            </li>
+            <li class="has-drop">
+              <a href="#">Academics</a>
+              <ul class="dropdown">
+                <li><a href="pages/department.html">Departments</a></li>
+                <li><a href="#">Programmes Offered</a></li>
+                <li><a href="#">Syllabus</a></li>
+                <li><a href="#">Academic Calendar</a></li>
+                <li><a href="#">Examination</a></li>
+              </ul>
+            </li>
+            <li class="has-drop">
+              <a href="#">Research</a>
+              <ul class="dropdown">
+                <li><a href="#">Research Policy</a></li>
+                <li><a href="#">Publications</a></li>
+                <li><a href="#">Ph.D. Programs</a></li>
+                <li><a href="#">Funded Projects</a></li>
+              </ul>
+            </li>
+            <li class="has-drop">
+              <a href="#">Student Life</a>
+              <ul class="dropdown">
+                <li><a href="#">Clubs &amp; Societies</a></li>
+                <li><a href="#">Sports</a></li>
+                <li><a href="#">Cultural Events</a></li>
+                <li><a href="#">NSS / NCC</a></li>
+                <li><a href="#">Scholarships</a></li>
+              </ul>
+            </li>
+            <li class="has-drop">
+              <a href="#">Alumni</a>
+              <ul class="dropdown">
+                <li><a href="#">Alumni Association</a></li>
+                <li><a href="#">Notable Alumni</a></li>
+                <li><a href="#">Alumni Events</a></li>
+                <li><a href="#">Register</a></li>
+              </ul>
+            </li>
+          </ul>
+        </nav>
+      </div>
+
+      <!-- HAMBURGER (Visible only on mobile) -->
+      <button class="hamburger" id="hamburger" aria-label="Open Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main id="mainContent">
+
+    <!-- SLIDER -->
+    <section class="slider-section" aria-label="Image Slider">
+      <div class="slider-track" id="sliderTrack">
+        <div class="slide s1">
+          <div class="slide-content">
+            <h2>Welcome to Government Arts College</h2>
+            <p>Empowering Minds. Shaping Futures. Creating Leaders.</p>
+          </div>
+        </div>
+        <div class="slide s2">
+          <div class="slide-content">
+            <h2>Excellence in Education</h2>
+            <p>NAAC &lsquo;A+&rsquo; Accredited &mdash; Ranked Among Top Colleges in the State</p>
+          </div>
+        </div>
+        <div class="slide s3">
+          <div class="slide-content">
+            <h2>World-Class Infrastructure</h2>
+            <p>Modern Labs, Digital Library &amp; Smart Classrooms</p>
+          </div>
+        </div>
+        <div class="slide s4">
+          <div class="slide-content">
+            <h2>Vibrant Student Life</h2>
+            <p>Sports, Culture, Research &amp; Beyond</p>
+          </div>
+        </div>
+        <div class="slide s5">
+          <div class="slide-content">
+            <h2>Research &amp; Innovation Hub</h2>
+            <p>Cutting-Edge Research Across Disciplines</p>
+          </div>
+        </div>
+        <div class="slide s6">
+          <div class="slide-content">
+            <h2>Placement &amp; Career Growth</h2>
+            <p>100+ Recruiting Partners &mdash; 97% Placement Record</p>
+          </div>
+        </div>
+        <div class="slide s7">
+          <div class="slide-content">
+            <h2>Green &amp; Sustainable Campus</h2>
+            <p>Eco-Friendly Environment &amp; Smart Energy Systems</p>
+          </div>
+        </div>
+        <div class="slide s8">
+          <div class="slide-content">
+            <h2>Community &amp; Social Impact</h2>
+            <p>NSS, NCC &amp; Extension Activities</p>
+          </div>
+        </div>
+        <div class="slide s9">
+          <div class="slide-content">
+            <h2>Cultural Diversity</h2>
+            <p>Celebrating Unity in Diversity Every Day</p>
+          </div>
+        </div>
+        <div class="slide s10">
+          <div class="slide-content">
+            <h2>Digital Learning Initiative</h2>
+            <p>e-Learning Platforms &amp; Digital Resource Centre</p>
+          </div>
+        </div>
+      </div>
+      <button class="sl-btn sl-prev" id="slPrev" aria-label="Previous"><i class="fas fa-chevron-left"></i></button>
+      <button class="sl-btn sl-next" id="slNext" aria-label="Next"><i class="fas fa-chevron-right"></i></button>
+      <div class="sl-dots" id="slDots"></div>
+    </section>
+
+    <!-- NEWS + EVENTS + COMBINED TAB CARD -->
+    <section class="page-split-section">
+      <div class="page-split-wrap">
+
+        <!-- LEFT: Combined About + Principal Tab Card -->
+        <div class="combined-info-card">
+          <div class="tab-header-row">
+            <div class="tab-btn active" data-tab="principal">Principal's Message</div>
+            <div class="tab-btn" data-tab="about">About College</div>
+          </div>
+          <div class="tab-panel active" id="tab-principal">
+            <h2 class="col-heading">Principal&rsquo;s Message</h2>
+            <div class="heading-bar gold-bar"></div>
+            <div class="principal-profile">
+              <img src="images/principal.jpg" alt="Principal Prof. Dr.S.Sudha" class="principal-img"
+                style="width:90px;height:90px;" />
+              <div class="principal-info">
+                <strong>Prof. Dr.S.Sudha</strong>
+                <span>Principal (FAC)</span>
+              </div>
+            </div>
+            <p>Dear Students, Parents, and Well-wishers,</p>
+            <p>On behalf of the faculty and staff of Karur Govt. Arts College, I thank you for visiting our website. Our
+              courses will facilitate outstanding opportunities for academic, research, personal and social growth.</p>
+            <p>We always strive to improve our programmes to attract outstanding intellectuals and professionals.
+              Individual attention is given to each student in their preparation and ambition.</p>
+            <p class="sign-off"><em>&mdash; Prof. Dr.S.Sudha, Principal(FAC)</em></p>
+          </div>
+          <div class="tab-panel" id="tab-about">
+            <h2 class="col-heading">Government Arts College (Autonomous)</h2>
+            <h4 style="font-size:.85rem;color:var(--muted);margin-bottom:10px;font-weight:500;">Re-accredited with B++
+              (2.81 out of 4) &amp; Grade by NAAC</h4>
+            <div class="heading-bar"></div>
+            <p>Government Arts College, Thanthonimalai, Karur stands as a beacon of higher education in the district,
+              distinguished by its long-standing academic excellence and dedicated public service. Established in 1966,
+              the institution holds the proud distinction of being the oldest college in the district.</p>
+            <p>Over the years, the college has steadily advanced in providing quality higher education, particularly
+              serving students from middle- and lower-income backgrounds, empowering generations of learners to achieve
+              success.</p>
+            <p>Affiliated with Bharathidasan University, Tiruchirappalli, the college continues to uphold high academic
+              standards while nurturing talent, integrity, and social responsibility.</p>
+            <a href="#" class="cta-btn">Explore More <i class="fas fa-arrow-right"></i></a>
+          </div>
+        </div>
+
+        <!-- RIGHT: NEWS & EVENTS COMBINED SLIDER (Clubs / Info) -->
+        <div class="nea-col clubs-info-section" id="clubs-info">
+          <div class="nea-slider-container">
+            <div class="nea-slides" id="combinedSlider">
+              <div class="nea-slide active">
+                <div class="nea-slide-img">
+                  <h2 class="ne-col-title overlay-title">CLUBS</h2>
+                  <img src="https://images.unsplash.com/photo-1523240795612-9a054b0db644?w=600&q=80"
+                    alt="Convocation" />
+                </div>
+                <div class="nea-slide-content">
+                  <h2 class="ne-col-title text-title" style="color: white;">INFO</h2>
+                  <div class="ne-stars-icon">
+                    <i class="fas fa-star ne-star ne-star--lg"></i>
+                    <i class="fas fa-star ne-star ne-star--md"></i>
+                    <i class="fas fa-star ne-star ne-star--sm"></i>
+                  </div>
+                  <p class="ne-event-quote" style="color: white;"><span class="ne-qq">&ldquo;</span>Two-Day Workshop on
+                    Android App
+                    Development<span class="ne-qq">&rdquo;</span></p>
+                </div>
+              </div>
+              <div class="nea-slide">
+                <div class="nea-slide-img">
+                  <h2 class="ne-col-title overlay-title">CLUBS</h2>
+                  <img src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?w=600&q=80" alt="Conference" />
+                </div>
+                <div class="nea-slide-content">
+                  <h2 class="ne-col-title text-title" style="color: white;">INFO</h2>
+                  <div class="ne-stars-icon">
+                    <i class="fas fa-star ne-star ne-star--lg"></i>
+                    <i class="fas fa-star ne-star ne-star--md"></i>
+                    <i class="fas fa-star ne-star ne-star--sm"></i>
+                  </div>
+                  <p class="ne-event-quote" style="color: white;"><span class="ne-qq">&ldquo;</span>Blood Donation
+                    Camp<span class="ne-qq">&rdquo;</span></p>
+                </div>
+              </div>
+              <div class="nea-slide">
+                <div class="nea-slide-img">
+                  <h2 class="ne-col-title overlay-title" style="color: white;">CLUBS</h2>
+                  <img src="https://images.unsplash.com/photo-1541339907198-e08756dedf3f?w=600&q=80" alt="Sports" />
+                </div>
+                <div class="nea-slide-content">
+                  <h2 class="ne-col-title text-title" style="color: white;">INFO</h2>
+                  <div class="ne-stars-icon">
+                    <i class="fas fa-star ne-star ne-star--lg"></i>
+                    <i class="fas fa-star ne-star ne-star--md"></i>
+                    <i class="fas fa-star ne-star ne-star--sm"></i>
+                  </div>
+                  <p class="ne-event-quote" style="color: white;"><span class="ne-qq">&ldquo;</span>International
+                    Seminar on Peptide
+                    Biotherapeutics and Nanotherapeutics<span class="ne-qq">&rdquo;</span></p>
+                </div>
+              </div>
+              <div class="nea-slide">
+                <div class="nea-slide-img">
+                  <h2 class="ne-col-title overlay-title" style="color: white;">CLUBS</h2>
+                  <img src="https://images.unsplash.com/photo-1503676260728-1c00da094a0b?w=600&q=80" alt="NSS" />
+                </div>
+                <div class="nea-slide-content">
+                  <h2 class="ne-col-title text-title" style="color: white;">INFO</h2>
+                  <div class="ne-stars-icon">
+                    <i class="fas fa-star ne-star ne-star--lg"></i>
+                    <i class="fas fa-star ne-star ne-star--md"></i>
+                    <i class="fas fa-star ne-star ne-star--sm"></i>
+                  </div>
+                  <p class="ne-event-quote" style="color: white;"><span class="ne-qq">&ldquo;</span>Inter-Collegiate
+                    Cultural Competitions
+                    &amp;
+                    Prize Distribution<span class="ne-qq">&rdquo;</span></p>
+                </div>
+              </div>
+              <div class="nea-slide">
+                <div class="nea-slide-img">
+                  <h2 class="ne-col-title overlay-title" style="color: white;">CLUBS</h2>
+                  <img src="https://images.unsplash.com/photo-1571019613454-1cb2f99b2d8b?w=600&q=80" alt="NCC" />
+                </div>
+                <div class="nea-slide-content">
+                  <h2 class="ne-col-title text-title" style="color: white;">INFO</h2>
+                  <div class="ne-stars-icon">
+                    <i class="fas fa-star ne-star ne-star--lg"></i>
+                    <i class="fas fa-star ne-star ne-star--md"></i>
+                    <i class="fas fa-star ne-star ne-star--sm"></i>
+                  </div>
+                  <p class="ne-event-quote" style="color: white;"><span class="ne-qq">&ldquo;</span>Alumni Meet 2025 –
+                    Reconnect, Inspire,
+                    Celebrate<span class="ne-qq">&rdquo;</span></p>
+                </div>
+              </div>
+              <div class="nea-slide">
+                <div class="nea-slide-img">
+                  <h2 class="ne-col-title overlay-title" style="color: white;">CLUBS</h2>
+                  <img src="https://images.unsplash.com/photo-1508700115892-45ecd05ae2ad?w=600&q=80" alt="Cultural" />
+                </div>
+                <div class="nea-slide-content">
+                  <h2 class="ne-col-title text-title" style="color: white;">INFO</h2>
+                  <div class="ne-stars-icon">
+                    <i class="fas fa-star ne-star ne-star--lg"></i>
+                    <i class="fas fa-star ne-star ne-star--md"></i>
+                    <i class="fas fa-star ne-star ne-star--sm"></i>
+                  </div>
+                  <p class="ne-event-quote" style="color: white;"><span class="ne-qq">&ldquo;</span>Voter Awareness
+                    Programme – Know Your
+                    Rights, Exercise Your Vote<span class="ne-qq">&rdquo;</span></p>
+                </div>
+              </div>
+              <div class="nea-slide">
+                <div class="nea-slide-img">
+                  <h2 class="ne-col-title overlay-title" style="color: white;">CLUBS</h2>
+                  <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=600&q=80" alt="Tech" />
+                </div>
+                <div class="nea-slide-content">
+                  <h2 class="ne-col-title text-title" style="color: white;">INFO</h2>
+                  <div class="ne-stars-icon">
+                    <i class="fas fa-star ne-star ne-star--lg"></i>
+                    <i class="fas fa-star ne-star ne-star--md"></i>
+                    <i class="fas fa-star ne-star ne-star--sm"></i>
+                  </div>
+                  <p class="ne-event-quote" style="color: white;"><span class="ne-qq">&ldquo;</span>Annual Sports Day
+                    2025 – Medals, Moments
+                    &amp; Champions<span class="ne-qq">&rdquo;</span></p>
+                </div>
+              </div>
+            </div>
+            <div class="nea-dots" id="combinedDots"></div>
+            <div class="nea-controls-mobile">
+              <button class="rm-btn rm-prev" id="cPrev"><i class="fas fa-chevron-left"></i></button>
+              <button class="rm-btn rm-next" id="cNext"><i class="fas fa-chevron-right"></i></button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <!-- LATEST NEWS -->
+
+    <!-- LATEST NEWS -->
+    <section class="news-section">
+      <div class="news-header">
+        <h2 class="col-heading centered-h">Latest News &amp; Events</h2>
+        <div class="heading-bar centered-bar"></div>
+      </div>
+
+      <!-- VIGNETTE WINDOWS CAROUSEL (News) -->
+      <div class="stage-outer">
+        <div class="stage" id="stage"></div>
+      </div>
+
+      <div class="dots" id="dots"></div>
+
+
+
+      <div class="news-cta">
+        <a href="#" class="cta-btn">View All News &amp; Events <i class="fas fa-arrow-right"></i></a>
+      </div>
+    </section>
+
+
+    <!-- ========================================= COLLEGE STATS FAN SECTION ========================================= -->
+    <section class="fan-stats-section">
+      <div class="fan-stats-wrapper">
+
+        <!-- LEFT: FAN OF CIRCLES -->
+        <div class="fan-circles-side">
+          <div class="fan-pivot">
+
+            <div class="fan-card fan-card--1 active" data-target="ug">
+              <div class="fan-card-inner">
+                <i class="fas fa-graduation-cap"></i>
+                <h3>17</h3>
+                <p>UG Courses</p>
+                <div class="fan-mobile-detail">
+                  <strong>Undergraduate Courses</strong>
+                  <span>17 UG programs across arts, science &amp; commerce streams.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="fan-card fan-card--2" data-target="pg">
+              <div class="fan-card-inner">
+                <i class="fas fa-award"></i>
+                <h3>12</h3>
+                <p>PG Courses</p>
+                <div class="fan-mobile-detail">
+                  <strong>Postgraduate Courses</strong>
+                  <span>12 PG programs for advanced specialization &amp; research.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="fan-card fan-card--3" data-target="mphil">
+              <div class="fan-card-inner">
+                <i class="fas fa-user-graduate"></i>
+                <h3>11</h3>
+                <p>M.Phil</p>
+                <div class="fan-mobile-detail">
+                  <strong>M.Phil Research</strong>
+                  <span>11 M.Phil programs preparing scholars for doctoral studies.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="fan-card fan-card--4" data-target="phd">
+              <div class="fan-card-inner">
+                <i class="fas fa-microscope"></i>
+                <h3>11</h3>
+                <p>Ph.D</p>
+                <div class="fan-mobile-detail">
+                  <strong>Doctoral Programs</strong>
+                  <span>11 Ph.D programs under Bharathidasan University.</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="fan-card fan-card--5" data-target="students">
+              <div class="fan-card-inner">
+                <i class="fas fa-users"></i>
+                <h3>5000</h3>
+                <p>Students</p>
+                <div class="fan-mobile-detail">
+                  <strong>Student Community</strong>
+                  <span>5000+ students from diverse backgrounds on campus.</span>
+                </div>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+        <!-- RIGHT: CONTENT PANEL (desktop only) -->
+        <div class="fan-content-side">
+
+          <div class="fan-content-panel active" id="fc-ug">
+            <div class="fcp-icon"><i class="fas fa-graduation-cap"></i></div>
+            <h2>Undergraduate Courses</h2>
+            <p>Government Arts College offers <strong>17 undergraduate programs</strong> spanning arts, science, and
+              commerce streams. Each program is designed to build strong academic foundations and equip students with
+              practical skills for the modern workforce.</p>
+            <ul class="fcp-list">
+              <li><i class="fas fa-check-circle"></i> B.A., B.Sc., B.Com programs</li>
+              <li><i class="fas fa-check-circle"></i> Affiliated to Bharathidasan University</li>
+              <li><i class="fas fa-check-circle"></i> Holistic curriculum with skill development</li>
+            </ul>
+          </div>
+
+          <div class="fan-content-panel" id="fc-pg">
+            <div class="fcp-icon"><i class="fas fa-award"></i></div>
+            <h2>Postgraduate Courses</h2>
+            <p>The college provides <strong>12 postgraduate programs</strong> enabling students to specialize deeply and
+              pursue cutting-edge academic research in their chosen disciplines.</p>
+            <ul class="fcp-list">
+              <li><i class="fas fa-check-circle"></i> M.A., M.Sc., M.Com programs</li>
+              <li><i class="fas fa-check-circle"></i> Research-oriented curriculum</li>
+              <li><i class="fas fa-check-circle"></i> Industry-aligned elective modules</li>
+            </ul>
+          </div>
+
+          <div class="fan-content-panel" id="fc-mphil">
+            <div class="fcp-icon"><i class="fas fa-user-graduate"></i></div>
+            <h2>M.Phil Research</h2>
+            <p>Our <strong>11 M.Phil programs</strong> encourage rigorous academic inquiry and provide a strong
+              scholarly
+              foundation for students aspiring to pursue doctoral studies.</p>
+            <ul class="fcp-list">
+              <li><i class="fas fa-check-circle"></i> Full-time &amp; part-time options</li>
+              <li><i class="fas fa-check-circle"></i> Guided by experienced research scholars</li>
+              <li><i class="fas fa-check-circle"></i> Access to advanced research labs</li>
+            </ul>
+          </div>
+
+          <div class="fan-content-panel" id="fc-phd">
+            <div class="fcp-icon"><i class="fas fa-microscope"></i></div>
+            <h2>Doctoral Programs</h2>
+            <p>The institution offers <strong>11 Ph.D research programs</strong> in multiple disciplines under
+              Bharathidasan University, fostering innovation and contributing to national knowledge creation.</p>
+            <ul class="fcp-list">
+              <li><i class="fas fa-check-circle"></i> Multi-disciplinary research areas</li>
+              <li><i class="fas fa-check-circle"></i> Funded project opportunities</li>
+              <li><i class="fas fa-check-circle"></i> Publication support &amp; conferences</li>
+            </ul>
+          </div>
+
+          <div class="fan-content-panel" id="fc-students">
+            <div class="fcp-icon"><i class="fas fa-users"></i></div>
+            <h2>Student Community</h2>
+            <p>More than <strong>5000 students</strong> study at our institution across multiple disciplines,
+              contributing
+              to a vibrant, diverse, and energetic campus culture every year.</p>
+            <ul class="fcp-list">
+              <li><i class="fas fa-check-circle"></i> Students from 10+ districts</li>
+              <li><i class="fas fa-check-circle"></i> Active clubs, NSS &amp; NCC</li>
+              <li><i class="fas fa-check-circle"></i> Scholarship support for all eligible</li>
+            </ul>
+          </div>
+
+        </div>
+
+      </div>
+    </section>
+
+
+
+    <!-- SIDE-BY-SIDE VIDEO SECTION -->
+    <section class="video-section side-by-side-videos">
+      <div class="video-row two-videos">
+        <div class="video-embed-wrap">
+          <iframe src="https://www.youtube.com/embed/1LLBn5ph3NU?autoplay=1&mute=1" title="Academic Excellence"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen></iframe>
+        </div>
+        <div class="video-embed-wrap">
+          <iframe src="https://www.youtube.com/embed/QSq3k5IdkU4?autoplay=1&mute=1" title="Campus Tour"
+            allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture"
+            allowfullscreen></iframe>
+        </div>
+      </div>
+    </section>
+
+    <!-- RECRUITERS SECTION -->
+    <section class="recruiters-section">
+      <div class="recruiters-header">
+        <span class="col-tag">Placements</span>
+        <h2>Our Esteemed Recruiters</h2>
+        <div class="heading-bar"></div>
+        <p>Leading companies and organisations trust our graduates for their talent, dedication, and skills.</p>
+      </div>
+      <div class="recruiter-marquee-wrap">
+        <div class="recruiter-track">
+          <div class="recruiter-card"><span>TCS</span></div>
+          <div class="recruiter-card"><span>Infosys</span></div>
+          <div class="recruiter-card"><span>Wipro</span></div>
+          <div class="recruiter-card"><span>HCL Technologies</span></div>
+          <div class="recruiter-card"><span>Cognizant</span></div>
+          <div class="recruiter-card"><span>Accenture</span></div>
+          <div class="recruiter-card"><span>Tech Mahindra</span></div>
+          <div class="recruiter-card"><span>L&amp;T Infotech</span></div>
+          <div class="recruiter-card"><span>Capgemini</span></div>
+          <div class="recruiter-card"><span>IBM India</span></div>
+          <div class="recruiter-card"><span>TCS</span></div>
+          <div class="recruiter-card"><span>Infosys</span></div>
+          <div class="recruiter-card"><span>Wipro</span></div>
+          <div class="recruiter-card"><span>HCL Technologies</span></div>
+          <div class="recruiter-card"><span>Cognizant</span></div>
+          <div class="recruiter-card"><span>Accenture</span></div>
+          <div class="recruiter-card"><span>Tech Mahindra</span></div>
+          <div class="recruiter-card"><span>L&amp;T Infotech</span></div>
+          <div class="recruiter-card"><span>Capgemini</span></div>
+          <div class="recruiter-card"><span>IBM India</span></div>
+        </div>
+      </div>
+      <div class="recruiter-marquee-wrap" style="margin-top:20px;">
+        <div class="recruiter-track reverse">
+          <div class="recruiter-card"><span>Zoho Corp</span></div>
+          <div class="recruiter-card"><span>Freshworks</span></div>
+          <div class="recruiter-card"><span>HDFC Bank</span></div>
+          <div class="recruiter-card"><span>ICICI Bank</span></div>
+          <div class="recruiter-card"><span>Axis Bank</span></div>
+          <div class="recruiter-card"><span>Amazon India</span></div>
+          <div class="recruiter-card"><span>Flipkart</span></div>
+          <div class="recruiter-card"><span>Deloitte</span></div>
+          <div class="recruiter-card"><span>KPMG</span></div>
+          <div class="recruiter-card"><span>NatWest Group</span></div>
+          <div class="recruiter-card"><span>Zoho Corp</span></div>
+          <div class="recruiter-card"><span>Freshworks</span></div>
+          <div class="recruiter-card"><span>HDFC Bank</span></div>
+          <div class="recruiter-card"><span>ICICI Bank</span></div>
+          <div class="recruiter-card"><span>Axis Bank</span></div>
+          <div class="recruiter-card"><span>Amazon India</span></div>
+          <div class="recruiter-card"><span>Flipkart</span></div>
+          <div class="recruiter-card"><span>Deloitte</span></div>
+          <div class="recruiter-card"><span>KPMG</span></div>
+          <div class="recruiter-card"><span>NatWest Group</span></div>
+        </div>
+      </div>
+      <div class="recruiter-stats-row">
+        <div class="rec-stat">
+          <h3>100+</h3>
+          <p>Recruiting Partners</p>
+        </div>
+        <div class="rec-stat">
+          <h3>97%</h3>
+          <p>Placement Rate</p>
+        </div>
+        <div class="rec-stat">
+          <h3>&#8377;6.5L</h3>
+          <p>Avg. Package (p.a.)</p>
+        </div>
+      </div>
+    </section>
+    <!-- ZIGZAG STAT CIRCLES -->
+    <section class="zigzag-stats-section">
+      <div class="section-header">
+        <span class="col-tag">By the Numbers</span>
+        <h2 class="col-heading centered-h">College at a Glance</h2>
+        <div class="heading-bar centered-bar"></div>
+      </div>
+      <div class="zigzag-row" id="zigzagRow">
+        <div class="zz-item">
+          <div class="zz-circle"><i class="fas fa-building-columns"></i>
+            <h3>58</h3>
+            <p>Years of Excellence</p>
+          </div>
+          <span class="zz-label">Est. 1966</span>
+        </div>
+        <div class="zz-item">
+          <div class="zz-circle"><i class="fas fa-graduation-cap"></i>
+            <h3>40+</h3>
+            <p>Programmes</p>
+          </div>
+          <span class="zz-label">UG / PG / Ph.D</span>
+        </div>
+        <div class="zz-item">
+          <div class="zz-circle"><i class="fas fa-users"></i>
+            <h3>5000+</h3>
+            <p>Students</p>
+          </div>
+          <span class="zz-label">Active Enrolment</span>
+        </div>
+        <div class="zz-item">
+          <div class="zz-circle"><i class="fas fa-chalkboard-teacher"></i>
+            <h3>150+</h3>
+            <p>Faculty</p>
+          </div>
+          <span class="zz-label">Qualified Staff</span>
+        </div>
+        <div class="zz-item">
+          <div class="zz-circle"><i class="fas fa-medal"></i>
+            <h3>97%</h3>
+            <p>Placement</p>
+          </div>
+          <span class="zz-label">Placement Rate</span>
+        </div>
+        <div class="zz-item">
+          <div class="zz-circle"><i class="fas fa-flask"></i>
+            <h3>20+</h3>
+            <p>Research Labs</p>
+          </div>
+          <span class="zz-label">Advanced Labs</span>
+        </div>
+        <div class="zz-item">
+          <div class="zz-circle"><i class="fas fa-trophy"></i>
+            <h3>200+</h3>
+            <p>Awards</p>
+          </div>
+          <span class="zz-label">National &amp; State</span>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer" id="siteFooter">
+    <div class="footer-grid">
+      <div class="footer-col">
+
+        <h4>Government Arts College</h4>
+        <p>Bharathidasan Nagar Road, Thanthoni,<br>Karur, Tamil Nadu, India &ndash; 639005</p>
+        <p><i class="fas fa-phone"></i> +91 04324 &ndash; 257 &ndash; 534</p>
+        <p><i class="fas fa-envelope"></i> gack@gackarur.ac.in</p>
+        <div class="social-row">
+          <a href="#" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+          <a href="#" aria-label="Twitter"><i class="fab fa-twitter"></i></a>
+          <a href="#" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+          <a href="#" aria-label="YouTube"><i class="fab fa-youtube"></i></a>
+        </div>
+      </div>
+      <div class="footer-col">
+        <h4>Quick Links</h4>
+        <ul>
+          <li><a href="#">About Us</a></li>
+          <li><a href="#">Admissions</a></li>
+          <li><a href="#">Academics</a></li>
+          <li><a href="#">Research</a></li>
+          <li><a href="#">Gallery</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Important Links</h4>
+        <ul>
+          <li><a href="#">NAAC</a></li>
+          <li><a href="#">NIRF</a></li>
+          <li><a href="#">RTI</a></li>
+          <li><a href="#">UGC</a></li>
+          <li><a href="#">AICTE</a></li>
+        </ul>
+      </div>
+      <div class="footer-col">
+        <h4>Student Services</h4>
+        <ul>
+          <li><a href="#">Student Portal</a></li>
+          <li><a href="#">Exam Results</a></li>
+          <li><a href="#">Scholarships</a></li>
+          <li><a href="#">Grievance Cell</a></li>
+          <li><a href="#">Anti-Ragging</a></li>
+        </ul>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <p>&copy; 2026 Government Arts College. All Rights Reserved.</p>
+    </div>
+  </footer>
+
+  <script src="js/script.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,1486 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>B.Com (Computer Applications) | Department</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Source+Sans+3:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            width: 100%;
+            overflow-x: clip;
+        }
+
+        :root {
+            --navy: #1a2744;
+            --navy-light: #243260;
+            --gold: #c8992a;
+            --gold-light: #e8b84b;
+            --white: #ffffff;
+            --off-white: #f8f7f4;
+            --text: #2d2d2d;
+            --text-muted: #6b6b6b;
+            --border: #e0ddd6;
+            --sidebar-w: 220px;
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --transition-fast: 0.2s ease;
+            --primary: var(--gold);
+        }
+
+        body {
+            font-family: 'Source Sans 3', sans-serif;
+            background: var(--off-white);
+            color: var(--text);
+            width: 100%;
+            overflow-x: clip;
+        }
+
+        /* ── HEADER CLEANUP ── */
+        .header {
+            display: none;
+        }
+
+        /* Using combined-navbar */
+
+        .header-inner {
+            width: 100%;
+            padding: 0 40px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-back {
+            color: rgba(255, 255, 255, 0.7);
+            display: flex;
+            align-items: center;
+            transition: color 0.2s;
+        }
+
+        .logo-back:hover {
+            color: var(--gold-light);
+        }
+
+        .logo-divider {
+            width: 1px;
+            height: 24px;
+            background: rgba(255, 255, 255, 0.2);
+        }
+
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 17px;
+            color: var(--white);
+        }
+
+        .logo-text span {
+            color: var(--gold-light);
+        }
+
+        .nav {
+            display: flex;
+            gap: 4px;
+        }
+
+        .nav-link {
+            color: rgba(255, 255, 255, 0.75);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 8px 14px;
+            border-radius: 4px;
+            transition: all 0.2s;
+        }
+
+        .nav-link:hover {
+            color: var(--white);
+            background: rgba(200, 153, 42, 0.15);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 6px;
+        }
+
+        .hamburger span {
+            width: 22px;
+            height: 2px;
+            background: var(--white);
+            border-radius: 2px;
+            display: block;
+        }
+
+        .mobile-nav {
+            display: none;
+            background: var(--navy-light);
+            border-bottom: 2px solid var(--gold);
+        }
+
+        .mobile-nav.open {
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            z-index: 1000;
+            background: var(--navy);
+            padding: 20px;
+        }
+
+        .mobile-close {
+            display: none;
+            background: transparent;
+            border: none;
+            color: var(--white);
+            font-size: 2rem;
+            align-self: flex-end;
+            cursor: pointer;
+            padding: 10px;
+        }
+
+        .mobile-nav.open .mobile-close {
+            display: block;
+        }
+
+        .mobile-nav-link {
+            color: rgba(255, 255, 255, 0.85);
+            text-decoration: none;
+            padding: 16px 24px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* ── HERO ── */
+        .dept-hero {
+            background: var(--navy);
+            border-bottom: 3px solid var(--gold);
+            padding: 32px 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .dept-hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url("../images/bcom ca.jpg");
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+            background-attachment: fixed;
+            opacity: 0.5;
+        }
+
+        .dept-hero-inner {
+            width: 100%;
+            position: relative;
+        }
+
+        .dept-breadcrumb {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 20px;
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.5);
+        }
+
+        .dept-breadcrumb a {
+            color: var(--gold-light);
+            text-decoration: none;
+        }
+
+        .dept-breadcrumb a:hover {
+            text-decoration: underline;
+        }
+
+        .dept-hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 34px;
+            color: var(--white);
+            line-height: 1.25;
+            margin-bottom: 12px;
+        }
+
+        .dept-hero h1 span {
+            color: var(--gold-light);
+            display: block;
+        }
+
+        .dept-hero p {
+            color: rgba(255, 255, 255, 0.65);
+            font-size: 15px;
+            max-width: 520px;
+            line-height: 1.7;
+            margin-bottom: 28px;
+        }
+
+        .dept-stats {
+            display: flex;
+            align-items: center;
+            gap: 0;
+        }
+
+        .stat-item {
+            text-align: center;
+            padding: 0 28px;
+            border-right: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .stat-item:first-child {
+            padding-left: 0;
+        }
+
+        .stat-item:last-child {
+            border-right: none;
+        }
+
+        .stat-num {
+            display: block;
+            font-family: 'Playfair Display', serif;
+            font-size: 28px;
+            color: var(--gold-light);
+            line-height: 1;
+        }
+
+        .stat-label {
+            display: block;
+            font-size: 12px;
+            color: rgba(255, 255, 255, 0.5);
+            margin-top: 4px;
+            letter-spacing: 0.03em;
+        }
+
+        /* ── LAYOUT ── */
+        .dept-layout {
+            display: flex;
+            width: 100%;
+        }
+
+        .page-wrapper {
+            width: 100%;
+        }
+
+        /* ── SIDEBAR ── */
+        .dept-sidebar {
+            width: var(--sidebar-w);
+            flex-shrink: 0;
+            background: var(--white);
+            border-right: 1px solid var(--border);
+            min-height: calc(100vh - 64px);
+            position: sticky;
+            top: 64px;
+            height: calc(100vh - 64px);
+            overflow-y: auto;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .dept-sidebar-nav {
+            padding: 16px 0;
+            flex: 1;
+        }
+
+        .dept-sidebar-link {
+            display: flex;
+            flex-direction: column;
+            padding: 12px 20px;
+            color: var(--text);
+            text-decoration: none;
+            border-left: 3px solid transparent;
+            transition: all 0.15s;
+        }
+
+        .dept-sidebar-link:hover {
+            background: var(--off-white);
+            border-left-color: var(--border);
+        }
+
+        .dept-sidebar-link.active {
+            background: #f0eee8;
+            border-left-color: var(--gold);
+        }
+
+        .sidebar-link-title {
+            font-size: 14px;
+            font-weight: 600;
+            color: var(--navy);
+        }
+
+        .dept-sidebar-link.active .sidebar-link-title {
+            color: var(--navy);
+        }
+
+        .sidebar-link-sub {
+            font-size: 12px;
+            color: var(--text-muted);
+            margin-top: 2px;
+        }
+
+        .sidebar-footer {
+            padding: 16px 20px;
+            border-top: 1px solid var(--border);
+        }
+
+        .sidebar-back-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 13px;
+            font-weight: 500;
+            transition: color 0.2s;
+        }
+
+        .sidebar-back-btn:hover {
+            color: var(--navy);
+        }
+
+        /* ── CONTENT ── */
+        .dept-content {
+            flex: 1;
+            padding: 36px 40px 60px;
+            min-width: 0;
+        }
+
+        .dept-section {
+            display: none;
+        }
+
+        .dept-section.active-section {
+            display: block;
+        }
+
+        .section-label {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 24px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .section-label span:last-child {
+            font-size: 11px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: var(--text-muted);
+        }
+
+        .dept-intro {
+            font-size: 15.5px;
+            line-height: 1.8;
+            color: var(--text);
+            max-width: 680px;
+            margin-bottom: 32px;
+            padding: 20px 24px;
+            background: var(--white);
+            border-left: 4px solid var(--gold);
+            border-radius: 0 6px 6px 0;
+        }
+
+        .content-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 20px;
+        }
+
+        @media (max-width: 900px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        .dept-block {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 24px;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.3s, transform 0.3s;
+        }
+
+        .dept-block.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .dept-subtitle {
+            font-family: 'Playfair Display', serif;
+            font-size: 16px;
+            color: var(--navy);
+            margin-bottom: 14px;
+        }
+
+        .dept-list {
+            padding-left: 18px;
+            font-size: 14.5px;
+            line-height: 1.9;
+            color: var(--text);
+        }
+
+        .dept-list li {
+            margin-bottom: 4px;
+        }
+
+        .dept-block p {
+            font-size: 14.5px;
+            line-height: 1.75;
+            color: var(--text);
+        }
+
+        /* ── FACULTY ── */
+        .faculty-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 16px;
+        }
+
+        .faculty-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 24px 20px;
+            text-align: left;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: all 0.3s ease;
+            position: relative;
+            aspect-ratio: 4 / 5;
+            min-height: 240px;
+            display: flex;
+            flex-direction: column;
+            justify-content: flex-end;
+            background-size: cover;
+            background-position: center 15%;
+            overflow: hidden;
+            color: var(--white);
+        }
+
+        .faculty-card::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(to top, rgba(0, 0, 0, 0.9) 0%, rgba(0, 0, 0, 0.4) 40%, rgba(0, 0, 0, 0) 100%);
+            z-index: 1;
+        }
+
+        .faculty-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .faculty-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .faculty-name {
+            font-weight: 700;
+            font-size: 16px;
+            color: var(--white);
+            margin-bottom: 2px;
+            text-shadow: 0 2px 4px rgba(0, 0, 0, 0.5);
+        }
+
+        .faculty-role {
+            font-size: 13px;
+            color: rgba(255, 255, 255, 0.9);
+            margin-bottom: 6px;
+        }
+
+        .faculty-qual {
+            font-size: 12px;
+            color: var(--gold-light);
+            font-weight: 600;
+            background: rgba(200, 153, 42, 0.2);
+            padding: 2px 8px;
+            border-radius: 4px;
+            display: inline-block;
+        }
+
+        /* ── PROGRAMMES ── */
+        .programme-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 28px;
+            margin-bottom: 20px;
+        }
+
+        .programme-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 8px;
+        }
+
+        .programme-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            color: var(--navy);
+        }
+
+        .programme-badge {
+            background: #f0eee8;
+            color: var(--navy);
+            font-size: 11px;
+            font-weight: 600;
+            padding: 5px 12px;
+            border-radius: 100px;
+            border: 1px solid var(--border);
+            letter-spacing: 0.04em;
+        }
+
+        .programme-desc {
+            font-size: 14.5px;
+            line-height: 1.75;
+            color: var(--text-muted);
+            margin-bottom: 20px;
+        }
+
+        .programme-details h4 {
+            font-size: 12px;
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-bottom: 12px;
+        }
+
+        .subjects-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+        }
+
+        .subject-chip {
+            background: var(--off-white);
+            border: 1px solid var(--border);
+            border-radius: 4px;
+            padding: 5px 12px;
+            font-size: 12.5px;
+            color: var(--text);
+        }
+
+        /* ── SCHOLARS ── */
+        .scholars-table-wrapper {
+            overflow-x: auto;
+        }
+
+        .scholars-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 14px;
+            background: var(--white);
+            border-radius: 6px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+        }
+
+        .scholars-table th {
+            background: var(--navy);
+            color: var(--white);
+            text-align: left;
+            padding: 13px 16px;
+            font-size: 12px;
+            letter-spacing: 0.06em;
+            text-transform: uppercase;
+            font-weight: 600;
+        }
+
+        .scholars-table td {
+            padding: 13px 16px;
+            border-bottom: 1px solid var(--border);
+            color: var(--text);
+        }
+
+        .scholars-table tr:last-child td {
+            border-bottom: none;
+        }
+
+        .scholars-table tr:hover td {
+            background: var(--off-white);
+        }
+
+        .status-badge {
+            display: inline-block;
+            padding: 3px 10px;
+            border-radius: 100px;
+            font-size: 11.5px;
+            font-weight: 600;
+        }
+
+        .status-badge.ongoing {
+            background: #e8f4e8;
+            color: #2d7a2d;
+        }
+
+        .status-badge.completed {
+            background: #e8eef8;
+            color: #1a2744;
+        }
+
+        /* ── EXAM PAPERS ── */
+        .exam-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 16px;
+        }
+
+        .exam-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            padding: 20px;
+            opacity: 0;
+            transform: translateY(10px);
+            transition: opacity 0.3s, transform 0.3s;
+        }
+
+        .exam-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .exam-year {
+            font-size: 11px;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            font-weight: 700;
+            color: var(--gold);
+            margin-bottom: 6px;
+        }
+
+        .exam-card h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 16px;
+            color: var(--navy);
+            margin-bottom: 14px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .exam-list {
+            list-style: none;
+        }
+
+        .exam-list li {
+            margin-bottom: 8px;
+        }
+
+        .exam-list a {
+            color: var(--text);
+            text-decoration: none;
+            font-size: 13.5px;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            transition: color 0.2s;
+        }
+
+        .exam-list a::before {
+            content: '';
+            display: block;
+            width: 5px;
+            height: 5px;
+            border-radius: 50%;
+            background: var(--gold);
+            flex-shrink: 0;
+        }
+
+        .exam-list a:hover {
+            color: var(--navy);
+        }
+
+        /* ── MOBILE SECTION NAV ── */
+        .dept-mobile-nav {
+            display: none;
+            background: var(--navy);
+            padding: 16px 20px;
+            gap: 12px;
+            overflow-x: auto;
+            white-space: nowrap;
+            -webkit-overflow-scrolling: touch;
+            scrollbar-width: none;
+            /* Hide scrollbar for Firefox */
+        }
+
+        .dept-mobile-nav::-webkit-scrollbar {
+            display: none;
+            /* Hide scrollbar for Chrome/Safari */
+        }
+
+        .mobile-tab {
+            color: var(--white);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 700;
+            padding: 10px 18px;
+            border-radius: 12px;
+            transition: all 0.2s ease;
+            display: inline-block;
+        }
+
+        .mobile-tab.active {
+            background: rgba(255, 255, 255, 0.1);
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 1024px) {
+            .dept-sidebar {
+                display: none;
+            }
+
+            .dept-content {
+                padding: 24px 20px 48px;
+            }
+
+            .dept-mobile-nav {
+                display: flex;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .dept-hero {
+                padding: 36px 24px;
+            }
+
+            .dept-hero h1 {
+                font-size: 26px;
+            }
+
+            .dept-stats {
+                flex-wrap: wrap;
+                gap: 20px;
+            }
+
+            .stat-item {
+                border-right: none;
+                padding: 0;
+            }
+
+            .dept-mobile-nav {
+                padding: 12px 16px;
+                gap: 8px;
+                flex-wrap: wrap;
+            }
+
+            .mobile-tab {
+                font-size: 13px;
+                padding: 6px 12px;
+            }
+        }
+
+        /* ── FOOTER ── */
+        .page-wrapper {
+            position: relative;
+            z-index: 2;
+            background: var(--off-white);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            margin-bottom: 400px;
+            min-height: 100vh;
+        }
+
+        .footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1;
+            background: rgba(11, 13, 23, 0.98);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        .footer-content {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 60px 40px 40px;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 48px;
+        }
+
+        .footer-brand .logo {
+            margin-bottom: 20px;
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .footer-desc {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+            line-height: 1.7;
+            max-width: 360px;
+        }
+
+        .footer-links h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            margin-bottom: 24px;
+            font-size: 1rem;
+            color: var(--gold-light);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .footer-links a {
+            display: block;
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            font-size: 0.9rem;
+            padding: 8px 0;
+            transition: var(--transition-fast);
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+            transform: translateX(4px);
+        }
+
+        .footer-bottom {
+            max-width: 100%;
+            margin: 0;
+            padding: 24px 40px;
+            border-top: 1px solid var(--glass-border);
+            text-align: center;
+        }
+
+        .footer-bottom p {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 0.82rem;
+        }
+
+        @media (max-width: 768px) {
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                padding: 28px 20px 20px;
+            }
+
+            .footer-links h4 {
+                margin-bottom: 10px;
+                font-size: 0.85rem;
+            }
+
+            .footer-links a {
+                padding: 4px 0;
+                font-size: 0.85rem;
+            }
+
+            .footer-desc {
+                font-size: 0.85rem;
+                line-height: 1.5;
+            }
+
+            .footer-bottom {
+                padding: 14px 20px;
+            }
+        }
+    </style>
+</head>
+
+<body class="inner-page">
+
+    <div class="page-wrapper">
+        <!-- TOP CONTACT BAR -->
+        <div class="top-bar" id="Home">
+            <div class="top-bar-inner">
+                <div class="top-bar-left">
+                    <a href="mailto:info@sunrisecollege.edu.in"><i class="fas fa-envelope"></i> gack@gackarur.ac.in</a>
+                    <a href="tel:+911234567890"><i class="fas fa-phone"></i> +91-4324257534</a>
+                </div>
+                <div class="top-bar-right">
+                    <a href="#">Contact Us</a>
+                    <span class="div-line">|</span>
+                    <a href="#">Helpdesk</a>
+                    <span class="div-line">|</span>
+                    <a href="#"><i class="fas fa-user-lock"></i> Staff Login</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- COMBINED NAVBAR -->
+        <header class="combined-navbar">
+            <div class="nav-container">
+                <!-- Left side: Logo & Title (White Background) -->
+                <div class="nav-left">
+                    <div class="logo-section">
+                        <img src="../images/GAC logo.jpg" alt="GACK Logo" class="nav-logo" />
+                        <div class="college-info">
+                            <h1>அரசு கலைக் கல்லூரி (தன்னாட்சி)</h1>
+                            <h1 style="color: #a7c6f1;">Government Arts College (Autonomous)</h1>
+                            <small>(Affiliated to Bharathidasan University, Tiruchirappalli)</small>
+                            <p class="subtitle"> Thanthonimalai, Karur - 639005, TamilNadu</p>
+
+                        </div>
+                        <img src="../images/50 years logo.png" alt="50 Years Logo" class="nav-logo" />
+                        <img src="../images/naac-logo.png" alt="NAAC B++" class="nav-logo naac-logo" />
+                    </div>
+                </div>
+
+                <!-- Slanting separator part -->
+                <div class="nav-separator"></div>
+
+                <!-- Right side: Menus (Navy Background) -->
+                <div class="nav-right" id="menuBar">
+                    <!-- CLOSE BUTTON (Visible only on mobile) -->
+                    <button class="menu-close" id="menuClose" aria-label="Close Menu">
+                        <i class="fas fa-times"></i>
+                    </button>
+                    <nav class="desktop-menu">
+                        <ul class="menu-list">
+                            <li class="has-drop"><a href="../index.html">Home</a></li>
+                            <li class="has-drop">
+                                <a href="#">About Us</a>
+                                <ul class="dropdown">
+                                    <li><a href="#">History of the College</a></li>
+                                    <li><a href="#">Vision and Mission</a></li>
+                                    <li><a href="#">Infrastructure</a></li>
+                                    <li><a href="#">Distinctness</a></li>
+                                    <li><a href="#">Best Practices</a></li>
+                                    <li><a href="#">Maintanence Policy</a></li>
+                                    <li><a href="#">Student Support</a></li>
+                                    <li><a href="#">Human Resource</a></li>
+                                    <li><a href="#">Placement Cell</a></li>
+                                </ul>
+                            </li>
+                            <li class="has-drop">
+                                <a href="#">Administration</a>
+                                <ul class="dropdown">
+                                    <li><a href="#">Principal</a></li>
+                                    <li><a href="#">Controller of Examination</a></li>
+                                    <li><a href="#">Academic Council</a></li>
+                                    <li><a href="#">Board of Studies</a></li>
+                                    <li><a href="">Non Teaching Staff</a></li>
+                                    <li><a href="">Minutes of Statutory Body Meeting</a></li>
+                                    <li><a href="">Statutory declaration RTI ACT</a></li>
+                                    <li><a href="">Committees</a></li>
+                                    <li><a href="">Staff CAS - Leave Provisions</a></li>
+                                    <li><a href="">Code of Contact</a></li>
+                                    <li><a href="">Environment Policy</a></li>
+                                    <li><a href="">e-Governace Policy</a></li>
+                                    <li><a href="">Policy of Disabled</a></li>
+                                </ul>
+                            </li>
+                            <li class="has-drop">
+                                <a href="#">NAAC</a>
+                                <ul class="dropdown">
+                                    <li><a href="#">NAAC Grade Sheet</a></li>
+                                    <li><a href="#">Composition of IQAC</a></li>
+                                    <li><a href="#">AQA Reports</a></li>
+                                    <li><a href="#">AAA Reports</a></li>
+                                    <li><a href="#">AISHE Reports</a></li>
+                                    <li><a href="#">SSR Reports</a></li>
+                                    <li><a href="#">IQAC Minutes of Meeting</a></li>
+                                </ul>
+                            </li>
+                            <li class="has-drop">
+                                <a href="#">Academics</a>
+                                <ul class="dropdown">
+                                    <li><a href="department.html">Departments</a></li>
+                                    <li><a href="#">Programmes Offered</a></li>
+                                    <li><a href="#">Syllabus</a></li>
+                                    <li><a href="#">Academic Calendar</a></li>
+                                    <li><a href="#">Examination</a></li>
+                                </ul>
+                            </li>
+                            <li class="has-drop">
+                                <a href="#">Research</a>
+                                <ul class="dropdown">
+                                    <li><a href="#">Research Policy</a></li>
+                                    <li><a href="#">Publications</a></li>
+                                    <li><a href="#">Ph.D. Programs</a></li>
+                                    <li><a href="#">Funded Projects</a></li>
+                                </ul>
+                            </li>
+                            <li class="has-drop">
+                                <a href="#">Student Life</a>
+                                <ul class="dropdown">
+                                    <li><a href="#">Clubs &amp; Societies</a></li>
+                                    <li><a href="#">Sports</a></li>
+                                    <li><a href="#">Cultural Events</a></li>
+                                    <li><a href="#">NSS / NCC</a></li>
+                                    <li><a href="#">Scholarships</a></li>
+                                </ul>
+                            </li>
+                            <li class="has-drop">
+                                <a href="#">Alumni</a>
+                                <ul class="dropdown">
+                                    <li><a href="#">Alumni Association</a></li>
+                                    <li><a href="#">Notable Alumni</a></li>
+                                    <li><a href="#">Alumni Events</a></li>
+                                    <li><a href="#">Register</a></li>
+                                </ul>
+                            </li>
+                        </ul>
+                    </nav>
+                </div>
+
+                <!-- HAMBURGER (Visible only on mobile) -->
+                <button class="hamburger" id="hamburger" aria-label="Open Menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+        </header>
+
+        <div class="page-wrapper">
+
+            <section class="dept-hero">
+                <div class="dept-hero-inner">
+                    <div class="dept-breadcrumb">
+                        <a href="../pages/department.html">Departments</a>
+                        <span>›</span>
+                        <span>B.Com (Computer Applications)</span>
+                    </div>
+                    <h1>B.COM <span>Computer Applications</span></h1>
+                    <p>Building strong knowledge in commerce, business, and technology for the modern digital world.</p>
+                </div>
+            </section>
+
+            <!-- Mobile Navigation Tabs -->
+            <nav class="dept-mobile-nav">
+                <a href="#about" class="mobile-tab active" data-section="about">About</a>
+                <a href="#faculty" class="mobile-tab" data-section="faculty">Faculty</a>
+                <a href="#programmes" class="mobile-tab" data-section="programmes">Programmes</a>
+                <a href="#scholars" class="mobile-tab" data-section="scholars">Ph.D. Scholars</a>
+                <a href="#exams" class="mobile-tab" data-section="exams">Exam Papers</a>
+            </nav>
+
+            <div class="dept-layout">
+
+                <aside class="dept-sidebar">
+                    <nav class="dept-sidebar-nav">
+                        <a href="#about" class="dept-sidebar-link active" data-section="about">
+                            <span class="sidebar-link-title">About</span>
+                            <span class="sidebar-link-sub">Department Overview</span>
+                        </a>
+                        <a href="#faculty" class="dept-sidebar-link" data-section="faculty">
+                            <span class="sidebar-link-title">Faculty</span>
+                            <span class="sidebar-link-sub">Our Team</span>
+                        </a>
+                        <a href="#programmes" class="dept-sidebar-link" data-section="programmes">
+                            <span class="sidebar-link-title">Programmes</span>
+                            <span class="sidebar-link-sub">Courses Offered</span>
+                        </a>
+                        <a href="#scholars" class="dept-sidebar-link" data-section="scholars">
+                            <span class="sidebar-link-title">Ph.D. Scholars</span>
+                            <span class="sidebar-link-sub">Research Work</span>
+                        </a>
+                        <a href="#exams" class="dept-sidebar-link" data-section="exams">
+                            <span class="sidebar-link-title">Exam Papers</span>
+                            <span class="sidebar-link-sub">Previous Questions</span>
+                        </a>
+                    </nav>
+                    <div class="sidebar-footer">
+                        <a href="index.html" class="sidebar-back-btn">
+                            <svg width="14" height="14" viewBox="0 0 16 16" fill="none">
+                                <path d="M10 13L5 8L10 3" stroke="currentColor" stroke-width="1.5"
+                                    stroke-linecap="round" stroke-linejoin="round" />
+                            </svg>
+                            All Departments
+                        </a>
+                    </div>
+                </aside>
+
+                <main class="dept-content">
+
+                    <!-- ABOUT -->
+                    <section id="about" class="dept-section active-section">
+                        <div class="section-label">
+                            <span>📋</span>
+                            <span>ABOUT THE DEPARTMENT</span>
+                        </div>
+
+                        <div class="dept-intro">
+                            The Department of B.Com (Computer Applications) focuses on building strong knowledge in
+                            commerce,
+                            business, and accounting along with practical skills in computers, software, and information
+                            technology. It prepares students for modern business environments where digital tools are
+                            essential.
+                        </div>
+
+                        <div class="content-grid">
+                            <div class="dept-block">
+                                <h2 class="dept-subtitle">Objectives of the Department</h2>
+                                <ul class="dept-list">
+                                    <li>To provide a strong foundation in Commerce &amp; Business Management</li>
+                                    <li>To develop computer proficiency for business operations</li>
+                                    <li>To train students in accounting software &amp; business applications</li>
+                                    <li>To enhance analytical, problem-solving, and technical skills</li>
+                                    <li>To prepare students for corporate, IT-enabled, and entrepreneurial careers</li>
+                                </ul>
+                            </div>
+
+                            <div class="dept-block">
+                                <h2 class="dept-subtitle">Skills Developed</h2>
+                                <p style="margin-bottom:10px;">Students gain proficiency in:</p>
+                                <ul class="dept-list">
+                                    <li>Accounting and financial management</li>
+                                    <li>Computer programming (C, C++, Java)</li>
+                                    <li>Database management and web technologies</li>
+                                    <li>E-commerce and digital business tools</li>
+                                    <li>Business communication and analytics</li>
+                                </ul>
+                            </div>
+
+                            <div class="dept-block">
+                                <h2 class="dept-subtitle">Career Opportunities</h2>
+                                <ul class="dept-list">
+                                    <li>Accountant / Financial Analyst</li>
+                                    <li>Business Analyst</li>
+                                    <li>Software / IT Support Professional</li>
+                                    <li>Entrepreneur / Start-up Founder</li>
+                                    <li>Banking &amp; Finance Sector</li>
+                                    <li>Government Services (via competitive exams)</li>
+                                </ul>
+                            </div>
+
+                            <div class="dept-block">
+                                <h2 class="dept-subtitle">Department Highlights</h2>
+                                <ul class="dept-list">
+                                    <li>Well-equipped computer labs with latest software</li>
+                                    <li>Industry-relevant curriculum updated regularly</li>
+                                    <li>Guest lectures from industry professionals</li>
+                                    <li>Student projects with real-world applications</li>
+                                    <li>Active placement assistance cell</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- FACULTY -->
+                    <section id="faculty" class="dept-section">
+                        <div class="section-label">
+                            <span>👨‍🏫</span>
+                            <span>FACULTY MEMBERS</span>
+                        </div>
+
+                        <div class="faculty-grid">
+                            <div class="faculty-card" style="background-image: url(Dr.C.Manivel.jpg);">
+                                <div class="faculty-content">
+                                    <div class="faculty-name">Dr. C. Manivel</div>
+                                    <div class="faculty-role">Head of Department</div>
+                                    <div class="faculty-qual">Ph.D., M.Com</div>
+                                </div>
+                            </div>
+                            <div class="faculty-card" style="background-image: url('Tmt.Saranya.jpg');">
+                                <div class="faculty-content">
+                                    <div class="faculty-name">Tmt.Saranya</div>
+                                    <div class="faculty-role">Assistant Professor</div>
+                                    <div class="faculty-qual">M.Phil., M.Com</div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- PROGRAMMES -->
+                    <section id="programmes" class="dept-section">
+                        <div class="section-label">
+                            <span>📚</span>
+                            <span>PROGRAMMES OFFERED</span>
+                        </div>
+
+                        <div class="programme-card">
+                            <div class="programme-header">
+                                <div class="programme-title">B.Com (Computer Applications)</div>
+                                <div class="programme-badge">UG · 3 Years</div>
+                            </div>
+                            <p class="programme-desc">A comprehensive undergraduate programme combining commerce
+                                education
+                                with
+                                computer science skills. Covers accounting, business management, programming, and IT
+                                applications.</p>
+                            <div class="programme-details">
+                                <h4>Core Subjects</h4>
+                                <div class="subjects-grid">
+                                    <div class="subject-chip">Financial Accounting</div>
+                                    <div class="subject-chip">Business Mathematics &amp; Statistics</div>
+                                    <div class="subject-chip">Computer Applications in Business</div>
+                                    <div class="subject-chip">Programming in C / C++</div>
+                                    <div class="subject-chip">Database Management Systems</div>
+                                    <div class="subject-chip">Web Technology</div>
+                                    <div class="subject-chip">E-Commerce</div>
+                                    <div class="subject-chip">Corporate Accounting</div>
+                                    <div class="subject-chip">Cost Accounting</div>
+                                    <div class="subject-chip">Business Law</div>
+                                </div>
+                            </div>
+                        </div>
+                    </section>
+
+                    <!-- SCHOLARS -->
+                    <section id="scholars" class="dept-section">
+                        <div class="section-label">
+                            <span>🔬</span>
+                            <span>PH.D. SCHOLARS</span>
+                        </div>
+
+                        <div class="scholars-table-wrapper">
+                            <table class="scholars-table">
+                                <thead>
+                                    <tr>
+                                        <th>S.No</th>
+                                        <th>Name of the Scholar</th>
+                                        <th>Research Topic</th>
+                                        <th>Year of Registration</th>
+                                        <th>Status</th>
+                                    </tr>
+                                </thead>
+                                <tbody>
+                                    <tr>
+                                        <td>1</td>
+                                        <td>Scholar Name</td>
+                                        <td>Research Topic Title</td>
+                                        <td>2023</td>
+                                        <td><span class="status-badge ongoing">Ongoing</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>2</td>
+                                        <td>Scholar Name</td>
+                                        <td>Research Topic Title</td>
+                                        <td>2022</td>
+                                        <td><span class="status-badge completed">Completed</span></td>
+                                    </tr>
+                                    <tr>
+                                        <td>3</td>
+                                        <td>Scholar Name</td>
+                                        <td>Research Topic Title</td>
+                                        <td>2024</td>
+                                        <td><span class="status-badge ongoing">Ongoing</span></td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </section>
+
+                    <!-- EXAM PAPERS -->
+                    <section id="exams" class="dept-section">
+                        <div class="section-label">
+                            <span>📝</span>
+                            <span>EXAM PAPERS</span>
+                        </div>
+
+                        <div class="exam-grid">
+                            <div class="exam-card">
+                                <div class="exam-year">2025</div>
+                                <h3>Semester I</h3>
+                                <ul class="exam-list">
+                                    <li><a href="#">Financial Accounting - I</a></li>
+                                    <li><a href="#">Business Mathematics</a></li>
+                                    <li><a href="#">Programming in C</a></li>
+                                    <li><a href="#">English - I</a></li>
+                                </ul>
+                            </div>
+                            <div class="exam-card">
+                                <div class="exam-year">2025</div>
+                                <h3>Semester II</h3>
+                                <ul class="exam-list">
+                                    <li><a href="#">Financial Accounting - II</a></li>
+                                    <li><a href="#">Business Statistics</a></li>
+                                    <li><a href="#">Programming in C++</a></li>
+                                    <li><a href="#">English - II</a></li>
+                                </ul>
+                            </div>
+                            <div class="exam-card">
+                                <div class="exam-year">2024</div>
+                                <h3>Semester III</h3>
+                                <ul class="exam-list">
+                                    <li><a href="#">Corporate Accounting</a></li>
+                                    <li><a href="#">Database Management</a></li>
+                                    <li><a href="#">Web Technology</a></li>
+                                    <li><a href="#">Business Law</a></li>
+                                </ul>
+                            </div>
+                            <div class="exam-card">
+                                <div class="exam-year">2024</div>
+                                <h3>Semester IV</h3>
+                                <ul class="exam-list">
+                                    <li><a href="#">Cost Accounting</a></li>
+                                    <li><a href="#">Java Programming</a></li>
+                                    <li><a href="#">E-Commerce</a></li>
+                                    <li><a href="#">Income Tax</a></li>
+                                </ul>
+                            </div>
+                        </div>
+                    </section>
+
+                </main>
+            </div> <!-- end .dept-layout -->
+        </div> <!-- end .page-wrapper -->
+
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <div class="logo-icon">
+                            <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+                                <path d="M16 2L2 10L16 18L30 10L16 2Z" fill="url(#grad2)" />
+                                <path d="M2 22L16 30L30 22" stroke="url(#grad2)" stroke-width="2" fill="none" />
+                                <path d="M2 16L16 24L30 16" stroke="url(#grad2)" stroke-width="2" fill="none" />
+                                <defs>
+                                    <linearGradient id="grad2" x1="0" y1="0" x2="32" y2="32">
+                                        <stop offset="0%" stop-color="#6C63FF" />
+                                        <stop offset="100%" stop-color="#FF6584" />
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                        </div>
+                        <span class="logo-text"
+                            style="color: #fff; font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700;">University
+                            <span style="color: var(--gold-light);">Departments</span></span>
+                    </div>
+                    <p class="footer-desc">Empowering students with knowledge, skills, and opportunities across diverse
+                        academic disciplines.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <a href="index.html">Home</a>
+                    <a href="index.html#departments">Departments</a>
+                    <a href="#">Admissions</a>
+                    <a href="#">Contact</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Contact</h4>
+                    <a href="mailto:info@university.edu">info@university.edu</a>
+                    <a href="tel:+911234567890">+91 1234 567 890</a>
+                    <a href="#">Campus Address</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 University. All rights reserved.</p>
+            </div>
+        </footer>
+
+        <script>
+            // Mobile nav
+            const hamburger = document.getElementById('hamburger');
+            const mobileNav = document.getElementById('mobileNav');
+            const mobileClose = document.getElementById('mobileClose');
+            const sidebar = document.querySelector('.dept-sidebar');
+
+            function toggleMenu(isOpen) {
+                hamburger.classList.toggle('active', isOpen);
+                mobileNav.classList.toggle('open', isOpen);
+                if (sidebar) sidebar.classList.toggle('open', isOpen);
+            }
+
+            hamburger.addEventListener('click', () => {
+                toggleMenu(!mobileNav.classList.contains('open'));
+            });
+
+            if (mobileClose) {
+                mobileClose.addEventListener('click', () => {
+                    toggleMenu(false);
+                });
+            }
+
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    toggleMenu(false);
+                });
+            });
+
+            // Section switching logic
+            const sidebarLinks = document.querySelectorAll('.dept-sidebar-link');
+            const mobileTabs = document.querySelectorAll('.mobile-tab');
+            const sections = document.querySelectorAll('.dept-section');
+
+            function switchSection(targetId) {
+                // Update Active States
+                sidebarLinks.forEach(l => {
+                    l.classList.toggle('active', l.getAttribute('data-section') === targetId);
+                });
+                mobileTabs.forEach(t => {
+                    t.classList.toggle('active', t.getAttribute('data-section') === targetId);
+                });
+
+                // Show Section
+                sections.forEach(sec => {
+                    sec.classList.toggle('active-section', sec.id === targetId);
+                });
+
+                // Scroll to top
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+
+            // Add event listeners
+            [...sidebarLinks, ...mobileTabs].forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const target = link.getAttribute('data-section');
+                    switchSection(target);
+                });
+            });
+
+            // Dynamic footer margin — always reveal effect on all screen sizes
+            function adjustFooterSpace() {
+                const footer = document.querySelector('.footer');
+                const wrapper = document.querySelector('.page-wrapper');
+                if (!footer || !wrapper) return;
+                footer.style.position = 'fixed';
+                wrapper.style.marginBottom = footer.offsetHeight + 'px';
+            }
+            window.addEventListener('resize', adjustFooterSpace);
+            window.addEventListener('load', adjustFooterSpace);
+
+            // Scroll reveal
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry, i) => {
+                    if (entry.isIntersecting) {
+                        setTimeout(() => entry.target.classList.add('visible'), i * 80);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.08 });
+
+            document.querySelectorAll('.dept-block, .faculty-card, .exam-card').forEach(el => observer.observe(el));
+        </script>
+        <script src="../js/script.js"></script>
+</body>
+
+</html>

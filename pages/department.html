@@ -1,0 +1,1272 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Academic Departments | University</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@600;700&family=Source+Sans+3:wght@300;400;500;600&display=swap"
+        rel="stylesheet">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <style>
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            width: 100%;
+            overflow-x: clip;
+        }
+
+        :root {
+            --navy: #1a2744;
+            --navy-light: #243260;
+            --gold: #c8992a;
+            --gold-light: #e8b84b;
+            --white: #ffffff;
+            --off-white: #f8f7f4;
+            --text: #2d2d2d;
+            --text-muted: #6b6b6b;
+            --border: #e0ddd6;
+            --sidebar-w: 240px;
+            --glass-border: rgba(255, 255, 255, 0.1);
+            --transition-fast: 0.2s ease;
+            --primary: var(--gold);
+        }
+
+        body {
+            font-family: 'Source Sans 3', sans-serif;
+            background: var(--off-white);
+            color: var(--text);
+            min-height: 100vh;
+            width: 100%;
+            overflow-x: clip;
+        }
+
+        /* ── HEADER CLEANUP ── */
+        .header {
+            display: none;
+        }
+
+        /* Redundant class, using combined-navbar */
+
+        .header-inner {
+            width: 100%;
+            padding: 0 40px;
+            height: 64px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-decoration: none;
+        }
+
+        .logo-emblem {
+            width: 40px;
+            height: 40px;
+            background: var(--gold);
+            border-radius: 4px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            font-weight: 700;
+            color: var(--navy);
+        }
+
+        .logo-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            color: var(--white);
+            letter-spacing: 0.02em;
+        }
+
+        .logo-text span {
+            color: var(--gold-light);
+        }
+
+        .nav {
+            display: flex;
+            gap: 4px;
+        }
+
+        .nav-link {
+            color: rgba(255, 255, 255, 0.75);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 500;
+            padding: 8px 14px;
+            border-radius: 4px;
+            transition: all 0.2s;
+            letter-spacing: 0.02em;
+        }
+
+        .nav-link:hover,
+        .nav-link.active {
+            color: var(--white);
+            background: rgba(200, 153, 42, 0.15);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            background: none;
+            border: none;
+            cursor: pointer;
+            padding: 6px;
+        }
+
+        .hamburger span {
+            width: 22px;
+            height: 2px;
+            background: var(--white);
+            border-radius: 2px;
+            transition: all 0.3s;
+            display: block;
+        }
+
+        /* ── MOBILE NAV ── */
+        .mobile-nav {
+            display: none;
+            background: var(--navy-light);
+            border-bottom: 2px solid var(--gold);
+        }
+
+        .mobile-nav.open {
+            display: flex;
+            flex-direction: column;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100vh;
+            z-index: 1000;
+            background: var(--navy);
+            padding: 20px;
+        }
+
+        .mobile-close {
+            display: none;
+            background: transparent;
+            border: none;
+            color: var(--white);
+            font-size: 2rem;
+            align-self: flex-end;
+            cursor: pointer;
+            padding: 10px;
+        }
+
+        .mobile-nav.open .mobile-close {
+            display: block;
+        }
+
+        .mobile-nav-link {
+            color: rgba(255, 255, 255, 0.85);
+            text-decoration: none;
+            padding: 16px 24px;
+            font-size: 1.1rem;
+            font-weight: 500;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+            transition: background 0.2s;
+        }
+
+        .mobile-nav-link:hover {
+            background: rgba(200, 153, 42, 0.15);
+            color: var(--white);
+        }
+
+        /* ── LAYOUT ── */
+        .layout {
+            display: flex;
+            width: 100%;
+        }
+
+        .page-wrapper {
+            width: 100%;
+        }
+
+        /* ── SIDEBAR ── */
+        .sidebar {
+            width: var(--sidebar-w);
+            flex-shrink: 0;
+            min-height: calc(100vh - 64px);
+            position: sticky;
+            top: 64px;
+            height: calc(100vh - 64px);
+            overflow-y: auto;
+        }
+
+        .sidebar::-webkit-scrollbar {
+            width: 4px;
+        }
+
+        .sidebar::-webkit-scrollbar-thumb {
+            background: var(--border);
+            border-radius: 4px;
+        }
+
+        .sidebar-header {
+            padding: 20px 20px 12px;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .sidebar-header h3 {
+            font-size: 10px;
+            letter-spacing: 0.12em;
+            text-transform: uppercase;
+            color: var(--text-muted);
+            font-weight: 600;
+        }
+
+        .sidebar-nav {
+            padding: 8px 0;
+        }
+
+        .sidebar-link {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 6px 20px;
+            color: var(--text);
+            text-decoration: none;
+            font-size: 13.5px;
+            font-weight: 400;
+            border-left: 3px solid transparent;
+            transition: all 0.15s;
+        }
+
+        .sidebar-link:hover {
+            background: var(--gold-light);
+            color: var(--navy);
+            border-left-color: var(--navy);
+        }
+
+        .sidebar-link.active {
+            background: #f0eee8;
+            color: var(--navy);
+            border-left-color: var(--gold);
+            font-weight: 600;
+        }
+
+        .sidebar-link-arrow {
+            color: var(--text-muted);
+            font-size: 12px;
+        }
+
+        /* ── MAIN ── */
+        .main {
+            flex: 1;
+            padding: 0 0 40px 0;
+            min-width: 0;
+        }
+
+        /* ── HERO ── */
+        .hero {
+            background: var(--navy);
+            border-radius: 0;
+            padding: 40px 40px;
+            margin-bottom: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: url("../images/Gac 2.jpg");
+            opacity: 0.5;
+        }
+
+        .hero-tag {
+            display: inline-block;
+            background: rgba(200, 153, 42, 0.2);
+            color: var(--gold-light);
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            padding: 5px 12px;
+            border-radius: 3px;
+            border: 1px solid rgba(200, 153, 42, 0.3);
+            margin-bottom: 20px;
+        }
+
+        .hero h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 36px;
+            color: var(--white);
+            line-height: 1.2;
+            margin-bottom: 14px;
+            position: relative;
+        }
+
+        .hero h1 span {
+            color: var(--gold-light);
+        }
+
+        .hero p {
+            color: rgba(255, 255, 255, 0.7);
+            font-size: 15px;
+            line-height: 1.7;
+            max-width: 520px;
+            position: relative;
+            margin-bottom: 28px;
+        }
+
+        .hero-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: var(--gold);
+            color: var(--navy);
+            text-decoration: none;
+            font-size: 14px;
+            font-weight: 600;
+            padding: 10px 22px;
+            border-radius: 4px;
+            transition: background 0.2s;
+            position: relative;
+        }
+
+        .hero-btn:hover {
+            background: var(--gold-light);
+        }
+
+        /* ── SECTION HEADER ── */
+        .section-header {
+            margin: 0 40px 28px;
+            padding-bottom: 16px;
+            border-bottom: 2px solid var(--border);
+            display: flex;
+            align-items: baseline;
+            gap: 16px;
+        }
+
+        .section-header h2 {
+            font-family: 'Playfair Display', serif;
+            font-size: 22px;
+            color: var(--navy);
+        }
+
+        .section-header p {
+            font-size: 14px;
+            color: var(--text-muted);
+        }
+
+        /* ── DEPT GRID ── */
+        .dept-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 16px;
+            padding: 0 40px;
+        }
+
+        .dept-card {
+            background: var(--white);
+            border: 2px solid var(--gold);
+            border-radius: 6px;
+            padding: 24px 20px 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+            transition: all 0.2s;
+            opacity: 0;
+            transform: translateY(12px);
+        }
+
+        .dept-card.visible {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        .dept-card:hover {
+            border-color: var(--gold);
+            box-shadow: 0 4px 16px rgba(26, 39, 68, 0.08);
+            transform: translateY(-2px);
+            background-color: #e0ddd6;
+        }
+
+        .card-icon {
+            width: 44px;
+            height: 44px;
+            background: #f0eee8;
+            border-radius: 6px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--navy);
+        }
+
+        .card-title {
+            font-size: 14.5px;
+            font-weight: 600;
+            color: var(--navy);
+            line-height: 1.4;
+            flex: 1;
+        }
+
+        .card-actions {
+            display: flex;
+            gap: 8px;
+            flex-wrap: wrap;
+        }
+
+        .btn-primary {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: var(--navy);
+            color: var(--white);
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 600;
+            padding: 7px 14px;
+            border-radius: 4px;
+            transition: background 0.2s;
+            letter-spacing: 0.02em;
+        }
+
+        .btn-primary:hover {
+            background: var(--navy-light);
+        }
+
+        .btn-secondary {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+            background: transparent;
+            color: var(--text-muted);
+            text-decoration: none;
+            font-size: 12px;
+            font-weight: 500;
+            padding: 7px 14px;
+            border-radius: 4px;
+            border: 1px solid var(--border);
+            transition: all 0.2s;
+        }
+
+        .btn-secondary:hover {
+            border-color: var(--gold);
+            color: var(--navy);
+        }
+
+        /* ── FOOTER ── */
+        .page-wrapper {
+            position: relative;
+            z-index: 2;
+            background: var(--off-white);
+            box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+            margin-bottom: 400px;
+            /* Approximate footer height */
+            min-height: 100vh;
+        }
+
+        .footer {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1;
+            background: rgba(11, 13, 23, 0.98);
+            backdrop-filter: blur(20px);
+            -webkit-backdrop-filter: blur(20px);
+        }
+
+        .footer-content {
+            max-width: 1320px;
+            margin: 0 auto;
+            padding: 60px 40px 40px;
+            display: grid;
+            grid-template-columns: 2fr 1fr 1fr;
+            gap: 48px;
+        }
+
+        .footer-brand .logo {
+            margin-bottom: 20px;
+            text-decoration: none;
+        }
+
+        .footer-desc {
+            color: rgba(255, 255, 255, 0.6);
+            font-size: 0.9rem;
+            line-height: 1.7;
+            max-width: 360px;
+        }
+
+        .footer-links h4 {
+            font-family: 'Playfair Display', serif;
+            font-weight: 600;
+            margin-bottom: 24px;
+            font-size: 1rem;
+            color: var(--gold-light);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+        }
+
+        .footer-links a {
+            display: block;
+            color: rgba(255, 255, 255, 0.6);
+            text-decoration: none;
+            font-size: 0.9rem;
+            padding: 8px 0;
+            transition: var(--transition-fast);
+        }
+
+        .footer-links a:hover {
+            color: var(--primary);
+            transform: translateX(4px);
+        }
+
+        .footer-bottom {
+            max-width: 100%;
+            margin: 0;
+            padding: 24px 40px;
+            border-top: 1px solid var(--glass-border);
+            text-align: center;
+        }
+
+        .footer-bottom p {
+            color: rgba(255, 255, 255, 0.4);
+            font-size: 0.82rem;
+        }
+
+        /* ── RESPONSIVE ── */
+        @media (max-width: 1024px) {
+            .sidebar {
+                display: none;
+            }
+
+            .main {
+                padding: 28px 24px 48px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav {
+                display: none;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .hero {
+                padding: 36px 28px;
+            }
+
+            .hero h1 {
+                font-size: 26px;
+            }
+
+            .dept-grid {
+                grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+            }
+
+            /* Hero fills edge-to-edge on mobile */
+            .hero {
+                padding: 32px 20px;
+                margin-bottom: 28px;
+                border-radius: 0;
+            }
+
+            .hero h1 {
+                font-size: 24px;
+            }
+
+            .section-header {
+                margin: 0 20px 20px;
+            }
+
+            .dept-grid {
+                padding: 0 20px;
+            }
+
+            .main {
+                padding: 0 0 60px 0;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                padding: 28px 20px 20px;
+            }
+
+            .footer-links h4 {
+                margin-bottom: 10px;
+                font-size: 0.85rem;
+            }
+
+            .footer-links a {
+                padding: 4px 0;
+                font-size: 0.85rem;
+            }
+
+            .footer-desc {
+                font-size: 0.85rem;
+                line-height: 1.5;
+            }
+
+            .footer-bottom {
+                padding: 14px 20px;
+            }
+
+        }
+    </style>
+</head>
+
+<body class="inner-page">
+
+    <!-- TOP CONTACT BAR -->
+    <div class="top-bar" id="Home">
+        <div class="top-bar-inner">
+            <div class="top-bar-left">
+                <a href="mailto:info@sunrisecollege.edu.in"><i class="fas fa-envelope"></i> gack@gackarur.ac.in</a>
+                <a href="tel:+911234567890"><i class="fas fa-phone"></i> +91-4324257534</a>
+            </div>
+            <div class="top-bar-right">
+                <a href="#">Contact Us</a>
+                <span class="div-line">|</span>
+                <a href="#">Helpdesk</a>
+                <span class="div-line">|</span>
+                <a href="#"><i class="fas fa-user-lock"></i> Staff Login</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- COMBINED NAVBAR -->
+    <header class="combined-navbar">
+        <div class="nav-container">
+            <!-- Left side: Logo & Title (White Background) -->
+            <div class="nav-left">
+                <div class="logo-section">
+                    <img src="../images/GAC logo.jpg" alt="GACK Logo" class="nav-logo" />
+                    <div class="college-info">
+                        <h1>அரசு கலைக் கல்லூரி (தன்னாட்சி)</h1>
+                        <h1 style="color: #a7c6f1;">Government Arts College (Autonomous)</h1>
+                        <small>(Affiliated to Bharathidasan University, Tiruchirappalli)</small>
+                        <p class="subtitle"> Thanthonimalai, Karur - 639005, TamilNadu</p>
+
+                    </div>
+                    <img src="../images/50 years logo.png" alt="50 Years Logo" class="nav-logo" />
+                    <img src="../images/naac-logo.png" alt="NAAC B++" class="nav-logo naac-logo" />
+                </div>
+            </div>
+
+            <!-- Slanting separator part -->
+            <div class="nav-separator"></div>
+
+            <!-- Right side: Menus (Navy Background) -->
+            <div class="nav-right" id="menuBar">
+                <!-- CLOSE BUTTON (Visible only on mobile) -->
+                <button class="menu-close" id="menuClose" aria-label="Close Menu">
+                    <i class="fas fa-times"></i>
+                </button>
+                <nav class="desktop-menu">
+                    <ul class="menu-list">
+                        <li class="has-drop"><a href="../index.html">Home</a></li>
+                        <li class="has-drop">
+                            <a href="#">About Us</a>
+                            <ul class="dropdown">
+                                <li><a href="#">History of the College</a></li>
+                                <li><a href="#">Vision and Mission</a></li>
+                                <li><a href="#">Infrastructure</a></li>
+                                <li><a href="#">Distinctness</a></li>
+                                <li><a href="#">Best Practices</a></li>
+                                <li><a href="#">Maintanence Policy</a></li>
+                                <li><a href="#">Student Support</a></li>
+                                <li><a href="#">Human Resource</a></li>
+                                <li><a href="#">Placement Cell</a></li>
+                            </ul>
+                        </li>
+                        <li class="has-drop">
+                            <a href="#">Administration</a>
+                            <ul class="dropdown">
+                                <li><a href="#">Principal</a></li>
+                                <li><a href="#">Controller of Examination</a></li>
+                                <li><a href="#">Academic Council</a></li>
+                                <li><a href="#">Board of Studies</a></li>
+                                <li><a href="">Non Teaching Staff</a></li>
+                                <li><a href="">Minutes of Statutory Body Meeting</a></li>
+                                <li><a href="">Statutory declaration RTI ACT</a></li>
+                                <li><a href="">Committees</a></li>
+                                <li><a href="">Staff CAS - Leave Provisions</a></li>
+                                <li><a href="">Code of Contact</a></li>
+                                <li><a href="">Environment Policy</a></li>
+                                <li><a href="">e-Governace Policy</a></li>
+                                <li><a href="">Policy of Disabled</a></li>
+                            </ul>
+                        </li>
+                        <li class="has-drop">
+                            <a href="#">NAAC</a>
+                            <ul class="dropdown">
+                                <li><a href="#">NAAC Grade Sheet</a></li>
+                                <li><a href="#">Composition of IQAC</a></li>
+                                <li><a href="#">AQA Reports</a></li>
+                                <li><a href="#">AAA Reports</a></li>
+                                <li><a href="#">AISHE Reports</a></li>
+                                <li><a href="#">SSR Reports</a></li>
+                                <li><a href="#">IQAC Minutes of Meeting</a></li>
+                            </ul>
+                        </li>
+                        <li class="has-drop">
+                            <a href="#">Academics</a>
+                            <ul class="dropdown">
+                                <li><a href="department.html">Departments</a></li>
+                                <li><a href="#">Programmes Offered</a></li>
+                                <li><a href="#">Syllabus</a></li>
+                                <li><a href="#">Academic Calendar</a></li>
+                                <li><a href="#">Examination</a></li>
+                            </ul>
+                        </li>
+                        <li class="has-drop">
+                            <a href="#">Research</a>
+                            <ul class="dropdown">
+                                <li><a href="#">Research Policy</a></li>
+                                <li><a href="#">Publications</a></li>
+                                <li><a href="#">Ph.D. Programs</a></li>
+                                <li><a href="#">Funded Projects</a></li>
+                            </ul>
+                        </li>
+                        <li class="has-drop">
+                            <a href="#">Student Life</a>
+                            <ul class="dropdown">
+                                <li><a href="#">Clubs &amp; Societies</a></li>
+                                <li><a href="#">Sports</a></li>
+                                <li><a href="#">Cultural Events</a></li>
+                                <li><a href="#">NSS / NCC</a></li>
+                                <li><a href="#">Scholarships</a></li>
+                            </ul>
+                        </li>
+                        <li class="has-drop">
+                            <a href="#">Alumni</a>
+                            <ul class="dropdown">
+                                <li><a href="#">Alumni Association</a></li>
+                                <li><a href="#">Notable Alumni</a></li>
+                                <li><a href="#">Alumni Events</a></li>
+                                <li><a href="#">Register</a></li>
+                            </ul>
+                        </li>
+                    </ul>
+                </nav>
+            </div>
+
+            <!-- HAMBURGER (Visible only on mobile) -->
+            <button class="hamburger" id="hamburger" aria-label="Open Menu">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <div class="page-wrapper">
+
+        <div class="page-wrapper">
+            <div class="layout">
+                <aside class="sidebar">
+                    <div class="sidebar-header">
+                        <h3>Departments</h3>
+                    </div>
+                    <nav class="sidebar-nav">
+                        <a href="#" class="sidebar-link" data-target="bcom"><span>B.Com (Computer
+                                Applications)</span><span class="sidebar-link-arrow">›</span></a>
+                        <a href="#" class="sidebar-link" data-target="botany"><span>Botany</span><span
+                                class="sidebar-link-arrow">›</span></a>
+                        <a href="#" class="sidebar-link" data-target="bba"><span>Business Administration</span><span
+                                class="sidebar-link-arrow">›</span></a>
+                        <a href="#" class="sidebar-link" data-target="chemistry"><span>Chemistry</span><span
+                                class="sidebar-link-arrow">›</span></a>
+                        <a href="#" class="sidebar-link" data-target="commerce"><span>Commerce</span><span
+                                class="sidebar-link-arrow">›</span></a>
+                        <a href="#" class="sidebar-link" data-target="cs"><span>Computer Science</span><span
+                                class="sidebar-link-arrow">›</span></a>
+                        <a href="#" class="sidebar-link" data-target="economics"><span>Economics</span><span
+                                class="sidebar-link-arrow">›</span></a>
+                        <a href="#" class="sidebar-link" data-target="english"><span>English</span><span
+                                class="sidebar-link-arrow">›</span></a>
+                        <a href="#" class="sidebar-link" data-target="geography"><span>Geography</span><span
+                                class="sidebar-link-arrow">›</span></a>
+                        <a href="#" class="sidebar-link" data-target="geology"><span>Geology</span><span
+                                class="sidebar-link-arrow">›</span></a>
+                        <a href="#" class="sidebar-link" data-target="history"><span>History</span><span
+                                class="sidebar-link-arrow">›</span></a>
+                        <a href="#" class="sidebar-link" data-target="maths"><span>Mathematics</span><span
+                                class="sidebar-link-arrow">›</span></a>
+                        <a href="#" class="sidebar-link" data-target="nutrition"><span>Nutrition &amp;
+                                Dietetics</span><span class="sidebar-link-arrow">›</span></a>
+                        <a href="#" class="sidebar-link" data-target="physics"><span>Physics</span><span
+                                class="sidebar-link-arrow">›</span></a>
+                        <a href="#" class="sidebar-link" data-target="statistics"><span>Statistics</span><span
+                                class="sidebar-link-arrow">›</span></a>
+                        <a href="#" class="sidebar-link" data-target="tamil"><span>Tamil</span><span
+                                class="sidebar-link-arrow">›</span></a>
+                        <a href="#" class="sidebar-link" data-target="zoology"><span>Zoology</span><span
+                                class="sidebar-link-arrow">›</span></a>
+                    </nav>
+                </aside>
+
+                <div class="main">
+                    <div class="hero">
+                        <h1>Explore Our <span>Departments</span></h1>
+                        <p>Discover a world of knowledge across 17 diverse departments. Each department is dedicated to
+                            nurturing talent, fostering innovation, and building the leaders of tomorrow.</p>
+                    </div>
+
+                    <section id="departments">
+                        <div class="section-header">
+                            <h2>Academic Departments</h2>
+                            <p>Undergraduate &amp; postgraduate programmes</p>
+                        </div>
+
+                        <div class="dept-grid">
+                            <!-- ... (same grid as before) ... -->
+
+                            <!-- B.Com CA -->
+                            <div class="dept-card" data-dept="bcom">
+                                <div class="card-icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <rect width="20" height="14" x="2" y="3" rx="2" />
+                                        <line x1="8" y1="21" x2="16" y2="21" />
+                                        <line x1="12" y1="17" x2="12" y2="21" />
+                                    </svg>
+                                </div>
+                                <div class="card-title">B.Com (Computer Applications)</div>
+                                <div class="card-actions">
+                                    <a href="bcom.html" class="btn-primary">Know More →</a>
+                                    <a href="#" class="btn-secondary">Brochure</a>
+                                </div>
+                            </div>
+
+                            <!-- Botany -->
+                            <div class="dept-card" data-dept="botany">
+                                <div class="card-icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <path
+                                            d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 4.18 2 8 0 5.5-4.78 10-10 10Z" />
+                                        <path d="M2 21c0-3 1.85-5.36 5.08-6C9.5 14.52 12 13 13 12" />
+                                    </svg>
+                                </div>
+                                <div class="card-title">Botany</div>
+                                <div class="card-actions">
+                                    <a href="#" class="btn-primary">Know More →</a>
+                                    <a href="#" class="btn-secondary">Brochure</a>
+                                </div>
+                            </div>
+
+                            <!-- BBA -->
+                            <div class="dept-card" data-dept="bba">
+                                <div class="card-icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <path d="M3 3v18h18" />
+                                        <path d="M18 17V9" />
+                                        <path d="M13 17V5" />
+                                        <path d="M8 17v-3" />
+                                    </svg>
+                                </div>
+                                <div class="card-title">Business Administration</div>
+                                <div class="card-actions">
+                                    <a href="#" class="btn-primary">Know More →</a>
+                                    <a href="#" class="btn-secondary">Brochure</a>
+                                </div>
+                            </div>
+
+                            <!-- Chemistry -->
+                            <div class="dept-card" data-dept="chemistry">
+                                <div class="card-icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <path
+                                            d="M9 2v2.789a4 4 0 0 1-.671 2.236l-5.36 8.04A4 4 0 0 0 6.294 22h11.412a4 4 0 0 0 3.325-6.935l-5.36-8.04A4 4 0 0 1 15 4.789V2" />
+                                        <path d="M9 2h6" />
+                                        <path d="M6 16h12" />
+                                    </svg>
+                                </div>
+                                <div class="card-title">Chemistry</div>
+                                <div class="card-actions">
+                                    <a href="#" class="btn-primary">Know More →</a>
+                                    <a href="#" class="btn-secondary">Brochure</a>
+                                </div>
+                            </div>
+
+                            <!-- Commerce -->
+                            <div class="dept-card" data-dept="commerce">
+                                <div class="card-icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <rect x="2" y="7" width="20" height="14" rx="2" />
+                                        <path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16" />
+                                    </svg>
+                                </div>
+                                <div class="card-title">Commerce</div>
+                                <div class="card-actions">
+                                    <a href="#" class="btn-primary">Know More →</a>
+                                    <a href="#" class="btn-secondary">Brochure</a>
+                                </div>
+                            </div>
+
+                            <!-- Computer Science -->
+                            <div class="dept-card" data-dept="cs">
+                                <div class="card-icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <polyline points="16 18 22 12 16 6" />
+                                        <polyline points="8 6 2 12 8 18" />
+                                    </svg>
+                                </div>
+                                <div class="card-title">Computer Science</div>
+                                <div class="card-actions">
+                                    <a href="#" class="btn-primary">Know More →</a>
+                                    <a href="#" class="btn-secondary">Brochure</a>
+                                </div>
+                            </div>
+
+                            <!-- Economics -->
+                            <div class="dept-card" data-dept="economics">
+                                <div class="card-icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <line x1="12" y1="1" x2="12" y2="23" />
+                                        <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                                    </svg>
+                                </div>
+                                <div class="card-title">Economics</div>
+                                <div class="card-actions">
+                                    <a href="#" class="btn-primary">Know More →</a>
+                                    <a href="#" class="btn-secondary">Brochure</a>
+                                </div>
+                            </div>
+
+                            <!-- English -->
+                            <div class="dept-card" data-dept="english">
+                                <div class="card-icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+                                        <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+                                    </svg>
+                                </div>
+                                <div class="card-title">English</div>
+                                <div class="card-actions">
+                                    <a href="#" class="btn-primary">Know More →</a>
+                                    <a href="#" class="btn-secondary">Brochure</a>
+                                </div>
+                            </div>
+
+                            <!-- Geography -->
+                            <div class="dept-card" data-dept="geography">
+                                <div class="card-icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <circle cx="12" cy="12" r="10" />
+                                        <line x1="2" y1="12" x2="22" y2="12" />
+                                        <path
+                                            d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
+                                    </svg>
+                                </div>
+                                <div class="card-title">Geography</div>
+                                <div class="card-actions">
+                                    <a href="#" class="btn-primary">Know More →</a>
+                                    <a href="#" class="btn-secondary">Brochure</a>
+                                </div>
+                            </div>
+
+                            <!-- Geology -->
+                            <div class="dept-card" data-dept="geology">
+                                <div class="card-icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <path d="M12 22V12" />
+                                        <path d="m4.93 10.93 1.41 1.41" />
+                                        <path d="M2 18h2" />
+                                        <path d="M20 18h2" />
+                                        <path d="m19.07 10.93-1.41 1.41" />
+                                        <path d="M22 22H2" />
+                                        <path d="m16 6-4-4-4 4" />
+                                        <path d="M16 18a4 4 0 0 0-8 0" />
+                                    </svg>
+                                </div>
+                                <div class="card-title">Geology</div>
+                                <div class="card-actions">
+                                    <a href="#" class="btn-primary">Know More →</a>
+                                    <a href="#" class="btn-secondary">Brochure</a>
+                                </div>
+                            </div>
+
+                            <!-- History -->
+                            <div class="dept-card" data-dept="history">
+                                <div class="card-icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <circle cx="12" cy="12" r="10" />
+                                        <polyline points="12 6 12 12 16 14" />
+                                    </svg>
+                                </div>
+                                <div class="card-title">History</div>
+                                <div class="card-actions">
+                                    <a href="#" class="btn-primary">Know More →</a>
+                                    <a href="#" class="btn-secondary">Brochure</a>
+                                </div>
+                            </div>
+
+                            <!-- Mathematics -->
+                            <div class="dept-card" data-dept="maths">
+                                <div class="card-icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <line x1="12" y1="2" x2="12" y2="22" />
+                                        <path d="M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6" />
+                                    </svg>
+                                </div>
+                                <div class="card-title">Mathematics</div>
+                                <div class="card-actions">
+                                    <a href="#" class="btn-primary">Know More →</a>
+                                    <a href="#" class="btn-secondary">Brochure</a>
+                                </div>
+                            </div>
+
+                            <!-- Nutrition -->
+                            <div class="dept-card" data-dept="nutrition">
+                                <div class="card-icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <path d="M18 8h1a4 4 0 0 1 0 8h-1" />
+                                        <path d="M2 8h16v9a4 4 0 0 1-4 4H6a4 4 0 0 1-4-4V8z" />
+                                        <line x1="6" y1="1" x2="6" y2="4" />
+                                        <line x1="10" y1="1" x2="10" y2="4" />
+                                        <line x1="14" y1="1" x2="14" y2="4" />
+                                    </svg>
+                                </div>
+                                <div class="card-title">Nutrition &amp; Dietetics</div>
+                                <div class="card-actions">
+                                    <a href="#" class="btn-primary">Know More →</a>
+                                    <a href="#" class="btn-secondary">Brochure</a>
+                                </div>
+                            </div>
+
+                            <!-- Physics -->
+                            <div class="dept-card" data-dept="physics">
+                                <div class="card-icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <circle cx="12" cy="12" r="3" />
+                                        <path
+                                            d="M12 1v4M12 19v4M4.22 4.22l2.83 2.83M16.95 16.95l2.83 2.83M1 12h4M19 12h4M4.22 19.78l2.83-2.83M16.95 7.05l2.83-2.83" />
+                                    </svg>
+                                </div>
+                                <div class="card-title">Physics</div>
+                                <div class="card-actions">
+                                    <a href="#" class="btn-primary">Know More →</a>
+                                    <a href="#" class="btn-secondary">Brochure</a>
+                                </div>
+                            </div>
+
+                            <!-- Statistics -->
+                            <div class="dept-card" data-dept="statistics">
+                                <div class="card-icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <path d="M21.21 15.89A10 10 0 1 1 8 2.83" />
+                                        <path d="M22 12A10 10 0 0 0 12 2v10z" />
+                                    </svg>
+                                </div>
+                                <div class="card-title">Statistics</div>
+                                <div class="card-actions">
+                                    <a href="#" class="btn-primary">Know More →</a>
+                                    <a href="#" class="btn-secondary">Brochure</a>
+                                </div>
+                            </div>
+
+                            <!-- Tamil -->
+                            <div class="dept-card" data-dept="tamil">
+                                <div class="card-icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <polyline points="4 7 4 4 20 4 20 7" />
+                                        <line x1="9" y1="20" x2="15" y2="20" />
+                                        <line x1="12" y1="4" x2="12" y2="20" />
+                                    </svg>
+                                </div>
+                                <div class="card-title">Tamil</div>
+                                <div class="card-actions">
+                                    <a href="#" class="btn-primary">Know More →</a>
+                                    <a href="#" class="btn-secondary">Brochure</a>
+                                </div>
+                            </div>
+
+                            <!-- Zoology -->
+                            <div class="dept-card" data-dept="zoology">
+                                <div class="card-icon">
+                                    <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round">
+                                        <path d="m12 14 4-4" />
+                                        <path d="M3.34 19a10 10 0 1 1 17.32 0" />
+                                    </svg>
+                                </div>
+                                <div class="card-title">Zoology</div>
+                                <div class="card-actions">
+                                    <a href="#" class="btn-primary">Know More →</a>
+                                    <a href="#" class="btn-secondary">Brochure</a>
+                                </div>
+                            </div>
+
+                        </div>
+                    </section>
+                </div> <!-- End main -->
+            </div> <!-- End layout -->
+        </div> <!-- End page-wrapper -->
+
+        <footer class="footer">
+            <div class="footer-content">
+                <div class="footer-brand">
+                    <div class="logo">
+                        <div class="logo-icon">
+                            <svg width="28" height="28" viewBox="0 0 32 32" fill="none">
+                                <path d="M16 2L2 10L16 18L30 10L16 2Z" fill="url(#grad2)" />
+                                <path d="M2 22L16 30L30 22" stroke="url(#grad2)" stroke-width="2" fill="none" />
+                                <path d="M2 16L16 24L30 16" stroke="url(#grad2)" stroke-width="2" fill="none" />
+                                <defs>
+                                    <linearGradient id="grad2" x1="0" y1="0" x2="32" y2="32">
+                                        <stop offset="0%" stop-color="#6C63FF" />
+                                        <stop offset="100%" stop-color="#FF6584" />
+                                    </linearGradient>
+                                </defs>
+                            </svg>
+                        </div>
+                        <span class="logo-text"
+                            style="color: #fff; font-family: 'Playfair Display', serif; font-size: 1.2rem; font-weight: 700; margin-left: 8px;">University
+                            <span style="color: var(--gold-light);">Departments</span></span>
+                    </div>
+                    <p class="footer-desc">Empowering students with knowledge, skills, and opportunities across diverse
+                        academic disciplines.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <a href="#">Home</a>
+                    <a href="#departments">Departments</a>
+                    <a href="#">Admissions</a>
+                    <a href="#">Contact</a>
+                </div>
+                <div class="footer-links">
+                    <h4>Contact</h4>
+                    <a href="mailto:info@university.edu">info@university.edu</a>
+                    <a href="tel:+911234567890">+91 1234 567 890</a>
+                    <a href="#">Campus Address</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2026 University. All rights reserved.</p>
+            </div>
+        </footer>
+
+        <script>
+            // Mobile nav
+            const hamburger = document.getElementById('hamburger');
+            const mobileNav = document.getElementById('mobileNav');
+            const mobileClose = document.getElementById('mobileClose');
+            const sidebar = document.querySelector('.sidebar');
+
+            function toggleMenu(isOpen) {
+                hamburger.classList.toggle('active', isOpen);
+                mobileNav.classList.toggle('open', isOpen);
+                if (sidebar) sidebar.classList.toggle('open', isOpen);
+            }
+
+            hamburger.addEventListener('click', () => {
+                toggleMenu(!mobileNav.classList.contains('open'));
+            });
+
+            if (mobileClose) {
+                mobileClose.addEventListener('click', () => {
+                    toggleMenu(false);
+                });
+            }
+
+            document.querySelectorAll('.mobile-nav-link').forEach(link => {
+                link.addEventListener('click', () => {
+                    toggleMenu(false);
+                });
+            });
+
+            // Scroll reveal
+            const cards = document.querySelectorAll('.dept-card');
+            const observer = new IntersectionObserver((entries) => {
+                entries.forEach((entry, i) => {
+                    if (entry.isIntersecting) {
+                        const idx = Array.from(cards).indexOf(entry.target);
+                        setTimeout(() => entry.target.classList.add('visible'), idx * 50);
+                        observer.unobserve(entry.target);
+                    }
+                });
+            }, { threshold: 0.08 });
+            cards.forEach(card => observer.observe(card));
+
+            // Sidebar link scroll & highlight
+            document.querySelectorAll('.sidebar-link').forEach(link => {
+                link.addEventListener('click', (e) => {
+                    e.preventDefault();
+                    const target = link.getAttribute('data-target');
+                    const card = document.querySelector(`.dept-card[data-dept="${target}"]`);
+                    if (card) {
+                        window.scrollTo({ top: card.getBoundingClientRect().top + window.pageYOffset - 90, behavior: 'smooth' });
+                        document.querySelectorAll('.sidebar-link').forEach(l => l.classList.remove('active'));
+                        link.classList.add('active');
+                    }
+                });
+            });
+
+            // Smooth scroll
+            document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+                anchor.addEventListener('click', function (e) {
+                    const target = document.querySelector(this.getAttribute('href'));
+                    if (target) { e.preventDefault(); target.scrollIntoView({ behavior: 'smooth' }); }
+                });
+            });
+
+            // Dynamic footer margin — always reveal effect on all screen sizes
+            function adjustFooterSpace() {
+                const footer = document.querySelector('.footer');
+                const wrapper = document.querySelector('.page-wrapper');
+                if (!footer || !wrapper) return;
+                footer.style.position = 'fixed';
+                wrapper.style.marginBottom = footer.offsetHeight + 'px';
+            }
+            window.addEventListener('resize', adjustFooterSpace);
+            window.addEventListener('load', adjustFooterSpace);
+        </script>
+        <script src="../js/script.js"></script>
+</body>
+
+</html>
